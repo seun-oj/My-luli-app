@@ -1,87 +1,2561 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#092846">
-  <meta name="description" content="CCC Luli Parish Empowerment Room — Delta jobs, global scholarships, church programs, local directory and parish support.">
-  <title>CCC Luli Parish Empowerment Room</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CCC Luli Parish Empowerment Room | Delta Jobs, Scholarships, Directory & Events</title>
+
+  <!-- Progressive Web App (PWA) & App Store / Play Store Ready Metadata -->
+  <meta name="application-name" content="CCC Luli Empowerment" />
+  <meta name="description" content="CCC Luli Parish Empowerment Room — Delta State Jobs, Global Scholarships, Celestial Churches, Police & Healthcare Google Maps Directory, Harvest & Church Program Notifications, Mr. Luli AI, and direct WhatsApp Parish Desk." />
+  <meta name="theme-color" content="#092846" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CCC Luli Room" />
+
+  <!-- Embedded App Icon & Dynamic Manifest -->
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="faviconIcon" rel="icon" type="image/svg+xml" href="" />
+  <link id="pwaManifest" rel="manifest" href="" />
+
   <style>
-    :root{--navy:#092846;--blue:#0f3d68;--gold:#d4a017;--bg:#f4f7fa;--ink:#1e293b;--muted:#64748b;--border:#e2e8f0;--green:#16a34a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:5rem}header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;text-align:center;padding:2.5rem 1rem 3.5rem;border-bottom:4px solid var(--gold)}header h1{margin:.5rem 0;font-size:clamp(1.6rem,4vw,2.4rem)}header p{max-width:780px;margin:.5rem auto 1.2rem;color:#dbeafe}.badge{color:#fde68a;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.actions,.tabs,.links,.card-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}.btn,button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:.6rem .9rem;font-weight:650;text-decoration:none}.gold{background:var(--gold);color:#111827}.outline{background:transparent;color:inherit;border:1px solid currentColor}.green{background:var(--green);color:white}.primary{background:var(--blue);color:white}.container{max-width:1120px;margin:auto;padding:0 1rem}.tabs{justify-content:flex-start;margin-top:-2rem;position:relative}.tabs button{background:#e2e8f0;color:var(--ink)}.tabs button.active{background:white;color:var(--navy)}.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:1rem;margin:1rem 0;box-shadow:0 5px 18px #0f172a0b}.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.6rem}.filters input,.filters select{min-width:0;width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;font:inherit}.links{justify-content:flex-start}.links a,.links button{background:#f8fafc;color:var(--blue);border:1px solid #bfdbfe;font-size:.85rem}.heading{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0 .8rem}.heading h2{font-size:1.2rem;color:var(--navy);margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:1rem;margin-bottom:2rem}.card{background:white;border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px #0f172a0a}.tag{display:inline-block;background:#e0f2fe;color:#0369a1;border-radius:6px;padding:.2rem .55rem;font-size:.75rem;font-weight:700}.card h3{margin:.6rem 0 .15rem;font-size:1.05rem}.org{color:var(--blue);font-weight:650}.muted{color:var(--muted);font-size:.87rem}.card p{font-size:.9rem}.card-actions{justify-content:flex-start;border-top:1px solid var(--border);padding-top:.75rem}.card-actions .btn{font-size:.8rem;padding:.45rem .65rem}footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:1.4rem}.fab{position:fixed;bottom:1rem;right:1rem;border-radius:999px;background:var(--green);color:white;box-shadow:0 6px 20px #0003}.toast{position:fixed;top:1rem;right:1rem;background:var(--navy);color:white;padding:.8rem 1rem;border-left:4px solid var(--gold);border-radius:8px;display:none;z-index:5}.toast.show{display:block}@media(max-width:700px){.filters{grid-template-columns:1fr}.actions .outline{font-size:.82rem}}
+    :root {
+      --primary: #0f3d68;
+      --primary-dark: #092846;
+      --accent: #d4a017;
+      --accent-hover: #b88910;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --alert: #b91c1c;
+      --bg: #f4f7fa;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: calc(5.8rem + env(safe-area-inset-bottom));
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: calc(2rem + env(safe-area-inset-top)) 1.25rem 3.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 160, 23, 0.2);
+      border: 1px solid var(--accent);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0 auto 1.25rem;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.05rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.78rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--alert);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: -2.2rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 0.62rem 1.05rem;
+      border-radius: 10px 10px 0 0;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--primary-dark);
+      box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .search-box {
+      background: var(--card-bg);
+      border-radius: 0 12px 12px 12px;
+      padding: 1.2rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: 2fr 1.3fr 1.3fr auto;
+      gap: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .search-box input,
+    .search-box select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .search-box input:focus,
+    .search-box select:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .live-boards {
+      margin-top: 1.1rem;
+      background: #eef4fb;
+      border: 1px solid #cbdcf0;
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .live-boards-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .board-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .board-links button,
+    .board-links a {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 0.42rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .board-links button:hover,
+    .board-links a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.65rem 0 1rem;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .results-header h2 {
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+    }
+
+    .header-right-tools {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(325px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-category {
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .tag-scholarship {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag-event {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .tag-police {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .tag-health {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .tag-meta {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .card-org {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .card-location {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .card-phone {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: #334155;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .highlight-val {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--success);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 570px;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      margin-bottom: 0.35rem;
+      color: var(--primary-dark);
+    }
+
+    .modal p.sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .store-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.87rem;
+    }
+
+    .store-box h4 {
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .store-box ol {
+      padding-left: 1.15rem;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      max-width: 390px;
+      background: #092846;
+      color: #fff;
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      z-index: 1200;
+      display: none;
+      font-size: 0.85rem;
+    }
+
+    .toast-banner.show {
+      display: block;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* Floating WhatsApp Desk Button (ccc luli parish desk sapele) */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: calc(1.25rem + env(safe-area-inset-bottom));
+      right: 1.25rem;
+      background-color: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+      z-index: 900;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .whatsapp-fab:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Mr. Luli AI Assistant Widget */
+    .ai-fab {
+      position: fixed;
+      bottom: calc(1.25rem + env(safe-area-inset-bottom));
+      left: 1.25rem;
+      background-color: var(--primary-dark);
+      color: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.72rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(9, 40, 70, 0.35);
+      z-index: 900;
+      transition: transform 0.15s ease;
+    }
+
+    .ai-fab:hover {
+      transform: translateY(-2px);
+    }
+
+    .ai-panel {
+      position: fixed;
+      bottom: calc(5rem + env(safe-area-inset-bottom));
+      left: 1.25rem;
+      width: 365px;
+      max-width: calc(100vw - 2.5rem);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 950;
+    }
+
+    .ai-panel.open {
+      display: flex;
+    }
+
+    .ai-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .ai-header-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .ai-header-sub {
+      font-size: 0.74rem;
+      color: #fde68a;
+    }
+
+    .ai-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+
+    .ai-messages {
+      padding: 0.85rem;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: #f8fafc;
+    }
+
+    .ai-msg {
+      padding: 0.6rem 0.78rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      max-width: 88%;
+      white-space: pre-line;
+    }
+
+    .ai-msg.bot {
+      background: #eef4fb;
+      color: var(--text);
+      align-self: flex-start;
+      border: 1px solid #dbeafe;
+    }
+
+    .ai-msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .ai-quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .ai-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.28rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .ai-chip:hover {
+      background: #e2e8f0;
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.65rem 0.85rem;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .ai-form input {
+      flex: 1;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 768px) {
+      .search-box {
+        grid-template-columns: 1fr;
+        border-radius: 12px;
+      }
+
+      .whatsapp-fab .fab-label {
+        display: none;
+      }
+
+      .whatsapp-fab {
+        padding: 0.85rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="inAppToast" class="toast-banner" role="status" aria-live="polite"></div>
+
   <header>
     <div class="badge">Celestial Church of Christ • Empowerment, Directory & Harvest Hub</div>
     <h1>CCC Luli Parish Empowerment Room</h1>
-    <p>Delta State jobs, global scholarships, church programs and harvests, nearby churches, police stations and hospitals, plus direct WhatsApp parish support.</p>
-    <div class="actions">
-      <button class="gold" onclick="postItem()">+ Post Listing / Announcement</button>
-      <button class="outline" onclick="enableAlerts()">🔔 Enable Phone Alerts</button>
-      <a class="btn green" target="_blank" rel="noopener noreferrer" href="https://wa.me/2348037221150?text=Hello%20ccc%20luli%20parish%20desk%20sapele">WhatsApp Parish Desk</a>
+    <p>Delta State jobs, global scholarships, nearby Celestial churches, police stations & hospitals with Google Maps and contacts, church programs & harvest alerts with phone notifications, Mr. Luli AI, and direct WhatsApp parish desk.</p>
+    <div class="header-actions">
+      <button class="btn btn-accent" onclick="openModal('postModal')">+ Post Listing / Announcement</button>
+      <button class="btn btn-outline" id="notifPermissionBtn" onclick="requestPhoneNotificationPermission()">🔔 Enable Phone Alerts</button>
+      <button class="btn btn-outline" onclick="toggleMrLuli(true)">Ask Mr. Luli (AI Assist)</button>
+      <a class="btn btn-whatsapp" href="https://wa.me/2348037221150?text=Hello%20ccc%20luli%20parish%20desk%20sapele%2C%20I%20need%20assistance%20from%20the%20Empowerment%20Room." target="_blank" rel="noopener noreferrer">
+        WhatsApp: ccc luli parish desk sapele
+      </a>
+      <button id="installAppBtn" class="btn btn-outline" style="display:none;" onclick="triggerPwaInstall()">Install App Now</button>
+      <button class="btn btn-outline" onclick="openModal('storeModal')">App Store & Play Store</button>
     </div>
   </header>
+
   <main class="container">
-    <nav class="tabs" aria-label="Content categories">
-      <button class="active" data-mode="jobs">Delta Jobs</button><button data-mode="scholarships">Scholarships</button><button data-mode="events">Programs & Harvests</button><button data-mode="directory">Local Directory</button>
-    </nav>
-    <section class="panel filters" aria-label="Search filters">
-      <input id="query" type="search" placeholder="Search jobs, programs, hospitals or locations">
-      <select id="location"><option value="">All locations</option><option>Sapele</option><option>Warri</option><option>Asaba</option><option>Delta</option><option>Global</option></select>
-      <select id="category"><option value="">All categories</option></select>
-      <button class="primary" id="search">Search</button>
+    <div class="mode-tabs" role="tablist">
+      <button class="tab-btn active" id="tabJobs" onclick="switchMode('jobs')">Delta Jobs</button>
+      <button class="tab-btn" id="tabScholarships" onclick="switchMode('scholarships')">Global Scholarships</button>
+      <button class="tab-btn" id="tabEvents" onclick="switchMode('events')">Programs & Harvests</button>
+      <button class="tab-btn" id="tabHymns" onclick="switchMode('hymns')">Hymns (EN / YO)</button>
+      <button class="tab-btn" id="tabLessons" onclick="switchMode('lessons')">Bible Lesson & Reminders</button>
+      <button class="tab-btn" id="tabLiturgy" onclick="switchMode('liturgy')">Order of Service</button>
+      <button class="tab-btn" id="tabConstitution" onclick="switchMode('constitution')">Constitution</button>
+      <button class="tab-btn" id="tabDirectory" onclick="switchMode('directory')">Celestial, Police & Health (Maps)</button>
+    </div>
+
+    <section class="search-box" aria-label="Search filters">
+      <input type="text" id="keywordInput" placeholder="Search role, harvest, church, police, hospital, or city..." oninput="renderItems()" />
+      <select id="locationSelect" onchange="renderItems()"></select>
+      <select id="categorySelect" onchange="renderItems()"></select>
+      <button class="btn btn-primary" onclick="renderItems()">Search</button>
     </section>
-    <section class="panel"><strong id="linksTitle">Helpful links</strong><div class="links" id="links"></div></section>
-    <div class="heading"><h2 id="title">Delta Jobs</h2><button id="reset">Reset filters</button></div>
-    <section class="grid" id="results" aria-live="polite"></section>
+
+    <section class="live-boards" id="externalBar"></section>
+
+    <div class="results-header">
+      <h2 id="resultsTitle">Available Opportunities (<span id="itemCount">0</span>)</h2>
+      <div class="header-right-tools">
+        <span id="notifStatusBadge" style="font-size:0.8rem; font-weight:600; color:var(--primary-dark);">Alerts: Ready</span>
+        <button class="btn btn-sm" style="background:#e2e8f0; color:#1e293b;" onclick="resetFilters()">Reset Filters</button>
+      </div>
+    </div>
+
+    <div class="card-grid" id="itemGrid"></div>
   </main>
-  <footer><strong>CCC Luli Parish Empowerment Room</strong> • Live Desk: ccc luli parish desk sapele • +234 803 722 1150</footer>
-  <a class="fab btn" aria-label="Contact parish desk on WhatsApp" target="_blank" rel="noopener noreferrer" href="https://wa.me/2348037221150">💬 WhatsApp</a>
-<script>
-  const desk='2348037221150';
-  const data={
-    jobs:[
-      {title:'Delta State Live Vacancies (Warri, Effurun & Sapele)',org:'Indeed Nigeria',location:'Warri, Delta State',category:'Jobs',meta:'Live listings',desc:'Browse current job openings across Warri, Effurun and Sapele.',url:'https://ng.indeed.com/l-warri-jobs.html'},
-      {title:'Sapele & Oghara Active Job Listings',org:'Jooble Nigeria',location:'Sapele, Delta State',category:'Jobs',meta:'Job board',desc:'Search openings in Sapele and surrounding Delta communities.',url:'https://ng.jooble.org/jobs/Sapele%2C-Delta'},
-      {title:'Asaba & Warri Job Openings',org:'Jobberman Nigeria',location:'Asaba, Delta State',category:'Jobs',meta:'Search roles',desc:'Browse roles and vacancies across Delta State.',url:'https://www.jobberman.com/jobs?q=Delta%20State'}
-    ],
-    scholarships:[
-      {title:'Erasmus Mundus Joint Masters',org:'European Union',location:'Europe',category:'Masters',meta:'Official programme catalogue',desc:'Explore joint master’s programmes and scholarship opportunities across Europe.',url:'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en'},
-      {title:'Chevening Scholarships',org:'UK Foreign, Commonwealth & Development Office',location:'United Kingdom',category:'Masters',meta:'Official portal',desc:'Information about UK government scholarships for eligible applicants.',url:'https://www.chevening.org/scholarships/'},
-      {title:'DAAD Scholarship Database',org:'DAAD Germany',location:'Germany',category:'Study & research',meta:'Official database',desc:'Search funding opportunities for study and research in Germany.',url:'https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/'}
-    ],
-    events:[
-      {title:'Parish Annual Harvest & Thanksgiving Service',org:'CCC Luli Parish Sapele',location:'No. 18 Ogaga Omuvwie Cres, Sapele, Delta State',category:'Harvest Thanksgiving',meta:'Parish announcement',desc:'Contact the parish desk for event date, schedule and further information.',url:'https://www.google.com/maps/search/?api=1&query=Celestial%20Church%20of%20Christ%20Sapele%20Delta'},
-      {title:'Midweek Prayer, Prophecy & Choir Vigil',org:'CCC Luli Parish Empowerment Room',location:'Sapele, Delta State',category:'Church Program',meta:'Weekly program',desc:'Parish prayer, Bible study and community announcements.',url:'https://www.google.com/maps/search/?api=1&query=Celestial%20Church%20of%20Christ%20Sapele%20Delta'}
-    ],
-    directory:[
-      {title:'Celestial Church of Christ Parish',org:'Celestial Church of Christ',location:'Sapele, Delta State',category:'Celestial Church',meta:'Google Maps',desc:'Find nearby Celestial Church locations in Sapele.',url:'https://www.google.com/maps/search/?api=1&query=Celestial%20Church%20of%20Christ%20Sapele%20Delta'},
-      {title:'Sapele Police Stations',org:'Nigeria Police Force',location:'Sapele, Delta State',category:'Police Station',meta:'Google Maps',desc:'Search nearby police stations and directions.',url:'https://www.google.com/maps/search/?api=1&query=Police%20Station%20Sapele%20Delta%20State'},
-      {title:'Hospitals and Clinics in Sapele',org:'Healthcare directory',location:'Sapele, Delta State',category:'Healthcare Facility',meta:'Google Maps',desc:'Search nearby healthcare facilities and directions.',url:'https://www.google.com/maps/search/?api=1&query=Hospitals%20and%20Clinics%20Sapele%20Delta%20State'}
-    ]
-  };
-  const external={jobs:[['Indeed Nigeria','https://ng.indeed.com/l-warri-jobs.html'],['Jobberman','https://www.jobberman.com/jobs?q=Delta%20State'],['MyJobMag','https://www.myjobmag.com/jobs-by-location/delta']],scholarships:[['Chevening','https://www.chevening.org/scholarships/'],['Erasmus Mundus','https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en']],events:[['Contact parish desk','https://wa.me/2348037221150']],directory:[['Churches on Maps','https://www.google.com/maps/search/?api=1&query=Celestial%20Church%20of%20Christ%20Sapele'],['Police on Maps','https://www.google.com/maps/search/?api=1&query=Police%20Station%20Sapele'],['Hospitals on Maps','https://www.google.com/maps/search/?api=1&query=Hospitals%20Sapele']]};
-  let mode='jobs';
-  const $=id=>document.getElementById(id);
-  function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),4500)}
-  function render(){
-    const q=$('query').value.trim().toLowerCase(),loc=$('location').value.toLowerCase(),cat=$('category').value.toLowerCase();
-    const list=data[mode].filter(x=>(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&(!loc||x.location.toLowerCase().includes(loc))&&(!cat||x.category.toLowerCase().includes(cat)));
-    $('title').textContent=`${{jobs:'Delta Jobs',scholarships:'Global Scholarships',events:'Programs & Harvests',directory:'Local Directory'}[mode]} (${list.length})`;
-    $('results').innerHTML=list.length?list.map(x=>`<article class="card"><div><span class="tag">${safe(x.category)}</span><h3>${safe(x.title)}</h3><div class="org">${safe(x.org)}</div><div class="muted">📍 ${safe(x.location)} · ${safe(x.meta)}</div><p>${safe(x.desc)}</p></div><div class="card-actions"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="${safe(x.url)}">${mode==='directory'?'🗺️ Google Maps':'Visit link'}</a>${mode==='events'?`<button class="gold" onclick="notify('${safe(x.title)}','${safe(x.location)}')">🔔 Remind me</button>`:''}</div></article>`).join(''):'<div class="panel">No matching items. Try another search or reset the filters.</div>';
-    $('links').innerHTML=external[mode].map(([label,url])=>`<a class="btn" target="_blank" rel="noopener noreferrer" href="${safe(url)}">${safe(label)}</a>`).join('');
-    $('category').innerHTML='<option value="">All categories</option>'+[...new Set(data[mode].map(x=>x.category))].map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');
-  }
-  function switchMode(next){mode=next;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('query').value='';$('location').value='';render()}
-  function notify(title,location){const message=`${title} — ${location}. Contact ccc luli parish desk sapele (+234 803 722 1150).`;toast(message);if('Notification'in window&&Notification.permission==='granted')new Notification('CCC Luli Parish Alert',{body:message})}
-  async function enableAlerts(){if(!('Notification'in window)){toast('In-app alerts are active on this device.');return}try{const permission=await Notification.requestPermission();toast(permission==='granted'?'Phone alerts enabled.':'Browser notifications were not enabled.')}catch{toast('Unable to request notification permission.')}}
-  function postItem(){const title=prompt('Listing or announcement title:');if(!title)return;const org=prompt('Parish / organization:')||'CCC Luli Parish';const location=prompt('Location:')||'Sapele, Delta State';const desc=prompt('Details:')||'';const category=mode==='events'?'Church Program':mode==='directory'?'Community listing':mode==='scholarships'?'Scholarship':'Job';data[mode].unshift({title,org,location,category,meta:'Community post',desc,url:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`});render();toast('Listing added on this device.');if(mode==='events')notify(title,location)}
-  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchMode(b.dataset.mode)));
-  $('query').addEventListener('input',render);$('location').addEventListener('change',render);$('category').addEventListener('change',render);$('search').addEventListener('click',render);
-  $('reset').addEventListener('click',()=>{$('query').value='';$('location').value='';$('category').value='';render()});
-  render();
-</script>
+
+  <footer>
+    <strong>CCC Luli Parish Empowerment Room</strong> • Jobs, Scholarships, Harvest Alerts & Google Maps Directory • Live Desk: <strong>ccc luli parish desk sapele</strong> (+234 803 722 1150)
+  </footer>
+
+  <!-- Mr. Luli AI Assistant Floating Button & Chat Panel -->
+  <button class="ai-fab" onclick="toggleMrLuli()" aria-label="Open Mr. Luli AI Assistant">
+    <span>🤖</span>
+    <span>Mr. Luli AI</span>
+  </button>
+
+  <aside class="ai-panel" id="mrLuliPanel" aria-label="Mr. Luli AI Assistant Chat">
+    <div class="ai-header">
+      <div>
+        <div class="ai-header-title">Mr. Luli • Parish Empowerment AI</div>
+        <div class="ai-header-sub">Jobs • Harvests • Maps • Desk: ccc luli parish desk sapele</div>
+      </div>
+      <button class="ai-close" onclick="toggleMrLuli(false)" aria-label="Close Mr. Luli chat">&times;</button>
+    </div>
+    <div class="ai-messages" id="mrLuliMessages">
+      <div class="ai-msg bot">Welcome! I am <strong>Mr. Luli</strong>. Ask me for Delta jobs, global scholarships, church harvests & programs, nearby Celestial churches, police stations, or hospitals on Google Maps, or how to reach <strong>ccc luli parish desk sapele</strong> (+234 803 722 1150).</div>
+    </div>
+    <div class="ai-quick-prompts">
+      <button type="button" class="ai-chip" onclick="askMrLuli('Show church programs and harvests')">Harvests & Programs</button>
+      <button type="button" class="ai-chip" onclick="askMrLuli('Nearby Celestial churches, police and hospitals')">Maps Directory</button>
+      <button type="button" class="ai-chip" onclick="askMrLuli('Find jobs in Sapele & Warri')">Sapele & Warri Jobs</button>
+      <button type="button" class="ai-chip" onclick="askMrLuli('WhatsApp desk contact')">WhatsApp Desk</button>
+    </div>
+    <form class="ai-form" onsubmit="handleMrLuliSubmit(event)">
+      <input type="text" id="mrLuliInput" placeholder="Ask Mr. Luli anything..." required />
+      <button type="submit" class="btn btn-primary" style="padding: 0.5rem 0.85rem; font-size: 0.82rem;">Send</button>
+    </form>
+  </aside>
+
+  <!-- Live WhatsApp Contact Button: ccc luli parish desk sapele (+234 803 722 1150) -->
+  <a
+    class="whatsapp-fab"
+    href="https://wa.me/2348037221150?text=Hello%20ccc%20luli%20parish%20desk%20sapele%2C%20I%20am%20reaching%20out%20from%20the%20CCC%20Luli%20Parish%20Empowerment%20Room."
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Live Chat: ccc luli parish desk sapele (+234 803 722 1150)"
+  >
+    <span>💬</span>
+    <span class="fab-label">ccc luli parish desk sapele (+234 803 722 1150)</span>
+  </a>
+
+  <!-- Direct-to-Company WhatsApp Application Modal -->
+  <div class="modal-backdrop" id="applyModal">
+    <div class="modal">
+      <h3 id="applyTitle">Apply Directly via WhatsApp</h3>
+      <p class="sub" id="applySubtitle">Your application message will be sent directly to the hiring company.</p>
+      <form onsubmit="submitDirectCompanyWhatsApp(event)">
+        <div class="form-group">
+          <label>Your Full Name</label>
+          <input type="text" id="applicantName" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Your Phone / WhatsApp Number</label>
+          <input type="tel" id="applicantPhone" required placeholder="e.g., 0803 000 0000" />
+        </div>
+        <div class="form-group">
+          <label>Your Current Location / City</label>
+          <input type="text" id="applicantLocation" required placeholder="e.g., Sapele, Warri, Asaba..." />
+        </div>
+        <div class="form-group">
+          <label>Qualifications, Trade Skills, or Experience</label>
+          <textarea id="applicantNotes" rows="3" required placeholder="Briefly state your qualifications, certifications, or relevant work experience..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" onclick="closeModal('applyModal')">Cancel</button>
+          <button type="submit" class="btn btn-whatsapp">Send Directly to Company</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post Opportunity / Harvest Announcement / Directory Entry Modal -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <h3>Post Opportunity, Church Program/Harvest, or Map Place</h3>
+      <p class="sub">Publish a job, scholarship, church harvest/program announcement (with instant phone notification), or a Google Maps location.</p>
+      <form onsubmit="addNewItem(event)">
+        <div class="form-group">
+          <label>Listing Type</label>
+          <select id="newKind" onchange="togglePostFields()">
+            <option value="event">Church Program / Harvest Announcement (Sends Phone Notification)</option>
+            <option value="directory">Celestial Church / Police Station / Healthcare Facility</option>
+            <option value="job">Job Opportunity (Delta & Environs)</option>
+            <option value="scholarship">Global Scholarship (Worldwide)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Title / Name</label>
+          <input type="text" id="newTitle" required placeholder="e.g., Adult Harvest Thanksgiving or Sapele Police Division" />
+        </div>
+        <div class="form-group">
+          <label>Parish / Organization / Command / Hospital</label>
+          <input type="text" id="newOrg" required placeholder="e.g., CCC Luli Parish Sapele" />
+        </div>
+        <div id="harvestScheduleFields" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; margin-bottom:0.85rem;">
+          <div style="font-size:0.82rem; font-weight:700; color:#092846; margin-bottom:0.5rem;">Church Program / Harvest Schedule & Information Contacts</div>
+          <div style="margin-bottom:0.6rem;">
+            <label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.2rem;">Program / Harvest Type</label>
+            <select id="newProgramType" onchange="applyProgramTypePreset()">
+              <option value="Church Program">Church Program (Vigil, Revival, Bible Study, Youth/Choir Service)</option>
+              <option value="Harvest Thanksgiving">Harvest Thanksgiving (Adult, Youth, Children or Annual Harvest)</option>
+            </select>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:0.6rem;">
+            <div>
+              <label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.2rem;">Date</label>
+              <input type="date" id="newEventDate" />
+            </div>
+            <div>
+              <label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.2rem;">Time</label>
+              <input type="time" id="newEventTime" />
+            </div>
+          </div>
+          <div style="margin-bottom:0.6rem;">
+            <label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.2rem;">Information Contact(s) (Phone / WhatsApp for Enquiries)</label>
+            <input type="text" id="newInfoContact" placeholder="e.g., +234 803 722 1150 (Parish Secretary / Program Desk)" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.25rem;">Publish Flyer (Upload Flyer Image or Paste Flyer Image URL)</label>
+            <input type="file" id="newFlyerFile" accept="image/*" onchange="handleFlyerFileChange(event)" style="margin-bottom:0.4rem; padding:0.4rem;" />
+            <input type="url" id="newFlyerUrl" oninput="handleFlyerUrlInput()" placeholder="Or paste flyer image link (https://...)" />
+            <div id="flyerPreviewWrap" style="display:none; margin-top:0.55rem; text-align:center; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:0.5rem;">
+              <img id="flyerPreviewImg" src="" alt="Flyer Preview" style="max-width:100%; max-height:190px; border-radius:6px; object-fit:contain;" />
+              <div style="margin-top:0.35rem;">
+                <button type="button" class="btn btn-sm" style="background:#fee2e2; color:#991b1b;" onclick="clearFlyerSelection()">Remove Flyer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number (Digits with Country Code, Optional)</label>
+          <input type="tel" id="newWhatsapp" placeholder="e.g., 2348037221150" />
+        </div>
+        <div class="form-group">
+          <label>Parish / Venue Address & Location</label>
+          <input type="text" id="newLocation" required placeholder="e.g., No. 18 Ogaga Omuvwie Cres, Sapele, Delta State" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="newCategory" required placeholder="e.g., Parish Harvest Thanksgiving" />
+        </div>
+        <div class="form-group">
+          <label>Summary Badge (Date / Time / Funding / Status)</label>
+          <input type="text" id="newHighlight" required placeholder="e.g., Sunday 10:00 AM • Harvest Thanksgiving" />
+        </div>
+        <div class="form-group">
+          <label>Google Maps or Official Link (Optional)</label>
+          <input type="url" id="newUrl" placeholder="https://www.google.com/maps/search/?api=1&query=..." />
+        </div>
+        <div class="form-group">
+          <label>Details & Notes</label>
+          <textarea id="newDesc" rows="3" required placeholder="Service schedule, directions, contact details, or requirements..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" onclick="closeModal('postModal')">Cancel</button>
+          <button type="submit" class="btn btn-accent">Publish & Notify</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Store & Play Store Package & Install Modal -->
+  <div class="modal-backdrop" id="storeModal">
+    <div class="modal">
+      <h3>Download & Publish on Google Play Store & Apple App Store</h3>
+      <p class="sub">Install this app directly on your phone or export PWA/Capacitor files for store packaging:</p>
+
+      <div class="store-box">
+        <h4>1. Direct Mobile Install & Phone Alerts</h4>
+        <ol>
+          <li><strong>Android (Chrome):</strong> Tap <strong>3-dot menu (⋮)</strong> &rarr; <strong>Install App</strong>, and tap <strong>Enable Phone Alerts</strong> in the app header.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong> (iOS 16.4+ supports Home Screen web notifications).</li>
+        </ol>
+      </div>
+
+      <div class="store-box">
+        <h4>2. Google Play Store (.AAB / .APK Package)</h4>
+        <ol>
+          <li>Host this folder on an HTTPS host (GitHub Pages, Netlify, or Vercel).</li>
+          <li>Open <strong>pwabuilder.com</strong>, paste your HTTPS URL, and generate your signed <strong>Android Package (.aab)</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="store-box">
+        <h4>3. Apple App Store (iOS Package)</h4>
+        <ol>
+          <li>Download the <strong>iOS Package</strong> from <strong>pwabuilder.com</strong> or wrap with <strong>Capacitor</strong> (<code>npx cap add ios</code>).</li>
+          <li>Open in Xcode and submit to <strong>App Store Connect</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="store-box">
+        <h4>4. Export Store Config Files</h4>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.4rem;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="downloadStoreFile('manifest')">Download manifest.json</button>
+          <button type="button" class="btn btn-accent btn-sm" onclick="downloadStoreFile('capacitor')">Download capacitor.config.json</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="closeModal('storeModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PARISH_DESK_CONTACT = {
+      name: "ccc luli parish desk sapele",
+      phoneDisplay: "+234 803 722 1150",
+      whatsappNumber: "2348037221150"
+    };
+
+    function mapsSearchUrl(query) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    function mapsDirUrl(query) {
+      return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(query);
+    }
+
+    /* Self-Contained App Icon & Web App Manifest Initialization */
+    const APP_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#092846"/>
+      <circle cx="256" cy="256" r="196" fill="none" stroke="#d4a017" stroke-width="18"/>
+      <path d="M256 112v288M152 216h208" stroke="#fde68a" stroke-width="34" stroke-linecap="round"/>
+      <text x="256" y="452" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="44">CCC LULI</text>
+    </svg>`;
+    const APP_ICON_DATA_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(APP_ICON_SVG);
+
+    const APP_MANIFEST_OBJ = {
+      name: "CCC Luli Parish Empowerment Room",
+      short_name: "CCC Luli Room",
+      description: "Delta State Jobs, Global Scholarships, Celestial Churches, Police & Healthcare Maps, Harvest Alerts, Mr. Luli AI, and ccc luli parish desk sapele WhatsApp.",
+      start_url: "./index.html",
+      display: "standalone",
+      background_color: "#092846",
+      theme_color: "#092846",
+      orientation: "portrait-primary",
+      categories: ["business", "education", "lifestyle", "productivity"],
+      icons: [
+        { src: APP_ICON_DATA_URI, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+        { src: APP_ICON_DATA_URI, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      ]
+    };
+
+    (function initStoreMetadata() {
+      const appleIcon = document.getElementById("appleTouchIcon");
+      const favIcon = document.getElementById("faviconIcon");
+      const manifestLink = document.getElementById("pwaManifest");
+      if (appleIcon) appleIcon.href = APP_ICON_DATA_URI;
+      if (favIcon) favIcon.href = APP_ICON_DATA_URI;
+      if (manifestLink) {
+        const manifestBlob = new Blob([JSON.stringify(APP_MANIFEST_OBJ, null, 2)], { type: "application/manifest+json" });
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+      }
+      updateNotificationBadge();
+    })();
+
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) {
+        openModal("storeModal");
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("installAppBtn").style.display = "none";
+    }
+
+    function downloadStoreFile(kind) {
+      let filename = "manifest.json";
+      let content = JSON.stringify(APP_MANIFEST_OBJ, null, 2);
+
+      if (kind === "capacitor") {
+        filename = "capacitor.config.json";
+        content = JSON.stringify({
+          appId: "org.cccluliparish.empowermentroom",
+          appName: "CCC Luli Parish Empowerment Room",
+          webDir: "www",
+          bundledWebRuntime: false,
+          server: { androidScheme: "https" }
+        }, null, 2);
+      }
+
+      const blob = new Blob([content], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    /* Phone Notifications & In-App Alert Banner */
+    function updateNotificationBadge() {
+      const badge = document.getElementById("notifStatusBadge");
+      if (!badge) return;
+      if (!("Notification" in window)) {
+        badge.textContent = "Alerts: In-App Active";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        badge.textContent = "Phone Alerts: ON";
+      } else if (Notification.permission === "denied") {
+        badge.textContent = "Phone Alerts: Blocked in Browser";
+      } else {
+        badge.textContent = "Phone Alerts: Tap Enable";
+      }
+    }
+
+    function showInAppToast(title, body) {
+      const toast = document.getElementById("inAppToast");
+      if (!toast) return;
+      toast.innerHTML = `<div style="font-weight:700; color:#fde68a; margin-bottom:0.2rem;">🔔 ${escapeHtml(title)}</div><div>${escapeHtml(body)}</div>`;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 6500);
+    }
+
+    async function requestPhoneNotificationPermission() {
+      if (!("Notification" in window)) {
+        showInAppToast("Alerts Enabled", "In-app harvest and church program reminders are active on this device.");
+        updateNotificationBadge();
+        return;
+      }
+      const permission = await Notification.requestPermission();
+      updateNotificationBadge();
+      if (permission === "granted") {
+        triggerPhoneNotification("CCC Luli Parish Alerts Enabled", "You will receive notifications for church programs and harvest announcements.");
+      } else {
+        showInAppToast("Notification Permission", "Browser notifications were not granted; in-app alerts remain active.");
+      }
+    }
+
+    function triggerPhoneNotification(title, body) {
+      showInAppToast(title, body);
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(title, {
+            body,
+            icon: APP_ICON_DATA_URI,
+            tag: "ccc-luli-parish-alert"
+          });
+        } catch (_) {}
+      }
+    }
+
+    function sendHarvestReminder(title, schedule, location) {
+      triggerPhoneNotification(
+        `CCC Luli Alert: ${title}`,
+        `${schedule} • ${location}. Contact ccc luli parish desk sapele (+234 803 722 1150).`
+      );
+    }
+
+        /* Sourced Celestial Church of Christ Hymns (English & Yoruba), Bible Lessons (Dec 2026), Order of Service & Constitution */
+    const defaultHymns = [
+      {
+        id: 501,
+        kind: "hymns",
+        title: "Hymn 1 — Jerih Moh Yamah (Processional / Angelic Praise)",
+        org: "CCC Hymn Book • English & Yoruba",
+        whatsapp: "",
+        phone: "",
+        location: "English & Yoruba",
+        category: "English & Yoruba",
+        meta: "Processional / Recessional",
+        highlight: "Jerih Moh Yamah • Host of Angels",
+        url: "https://ccclessons.com/hymns",
+        desc: "English: Jerih Moh Yamah (2ce). The Host of Angels full of joy in heaven, praising God with joyful songs.\nYoruba (Orin Akowole / Ijosin): Orin iyin awon Angeli li oke orun ti nfi ayo yin Olorun Oba. Used during processions and joyful worship."
+      },
+      {
+        id: 502,
+        kind: "hymns",
+        title: "Hymn 2 — Yah Rah Sarah (Lighting the Candles)",
+        org: "CCC Hymn Book • English & Yoruba",
+        whatsapp: "",
+        phone: "",
+        location: "English & Yoruba",
+        category: "English & Yoruba",
+        meta: "Altar / Candle Lighting",
+        highlight: "Kindle the Light Divine",
+        url: "https://cccglp.com/current-hymns/",
+        desc: "English: Yah Rah Sarah, Yah Rah Samatah. Kindle the light divine from heaven above.\nYoruba (Orin Titan Fitila): Tan imole mimo lati oke orun wa, ki imole Kristi tan si inu ijo mimo yi."
+      },
+      {
+        id: 503,
+        kind: "hymns",
+        title: "Hymn 3 — Yah Rah Man (While Kneeling in Reverence)",
+        org: "CCC Hymn Book • English & Yoruba",
+        whatsapp: "",
+        phone: "",
+        location: "English & Yoruba",
+        category: "English & Yoruba",
+        meta: "Kneeling / Prayer",
+        highlight: "Yah Raman • Coming Unto the Lord",
+        url: "https://cccglp.com/current-hymns/",
+        desc: "English: Yah Raman, Ih Yah Raman, Yah Ramah. To come unto the Lord in humility and reverence.\nYoruba (Orin Akunleko): Awa nwa si odo Re Oluwa pelu irele okan ati iwa mimo niwaju ite anu Re."
+      },
+      {
+        id: 504,
+        kind: "hymns",
+        title: "Hymn 4 — Oh Christ Oh My King (O Kristi Oba Mi)",
+        org: "CCC Hymn Book • English & Yoruba",
+        whatsapp: "",
+        phone: "",
+        location: "English & Yoruba",
+        category: "English & Yoruba",
+        meta: "Opening Worship",
+        highlight: "Christ Our King • Eyiba (3x)",
+        url: "https://www.ccchymns.sogapps.com/hymnBook/hymns/English",
+        desc: "English: Oh Christ, Oh my King, we worship and adore Thy holy name.\nYoruba: O Kristi Oba mi, a nsin O, a si ngbe O ga ni inu Ijo Mimo Kristi."
+      },
+      {
+        id: 505,
+        kind: "hymns",
+        title: "Hymn 544 — Let's Hold the Pillar (E Je Ka Dipo Jesu Kristi Mu)",
+        org: "CCC Hymn Book • English & Yoruba",
+        whatsapp: "",
+        phone: "",
+        location: "English & Yoruba",
+        category: "English & Yoruba",
+        meta: "Steadfastness & Faith",
+        highlight: "Hold Fast the Pillar of Christ",
+        url: "https://www.scribd.com/document/867286497/Order-of-service",
+        desc: "English: Let's hold the pillar of the Lord Jesus and stand firm in faith.\nYoruba: E je ka di opo Jesu Kristi mu sinsin, ki a ma se ye ninu igbagbo ati iwa mimo."
+      },
+      {
+        id: 506,
+        kind: "hymns",
+        title: "Hymn 731 — Ho Lift Ye Up Your Heads (E Gbe Ori Nyin Si Oke)",
+        org: "CCC Hymn Book • English & Yoruba",
+        whatsapp: "",
+        phone: "",
+        location: "English & Yoruba",
+        category: "English & Yoruba",
+        meta: "Exaltation & Readiness",
+        highlight: "Lift Up Your Heads • King of Glory",
+        url: "https://www.scribd.com/document/867286497/Order-of-service",
+        desc: "English: Ho lift ye up your heads, and let the King of Glory enter in.\nYoruba: E gbe ori yin soke, ki Oba Ogo le wole wa ninu ayo ati agbara Emi Mimo."
+      }
+    ];
+
+    const defaultLessons = [
+      {
+        id: 601,
+        kind: "lessons",
+        title: "Wednesday Mercy Day Service (Dec 9, 2026 — 6:00 PM)",
+        org: "CCC Bible Lesson 2026 • Daily Reference",
+        whatsapp: "",
+        phone: "",
+        eventDate: "2026-12-09",
+        eventTime: "18:00",
+        location: "Wednesday • Dec 9, 2026",
+        category: "Wednesday Mercy",
+        meta: "1st Lesson: Isaiah 8:5–13",
+        highlight: "Ref: Isaiah 8:5–13",
+        url: "https://www.cccec.church/bible-lessons",
+        desc: "Daily Bible Reference Reminder for Wednesday, Dec 9, 2026 (6:00 PM): 1st Lesson — Isaiah 8:5–13. Set a reminder to read and meditate on this passage ahead of Mercy Day Service."
+      },
+      {
+        id: 602,
+        kind: "lessons",
+        title: "Friday Power Day Service (Dec 11, 2026 — 6:00 PM)",
+        org: "CCC Bible Lesson 2026 • Daily Reference",
+        whatsapp: "",
+        phone: "",
+        eventDate: "2026-12-11",
+        eventTime: "18:00",
+        location: "Friday • Dec 11, 2026",
+        category: "Friday Power",
+        meta: "1st Lesson: Deuteronomy 18:13–19",
+        highlight: "Ref: Deuteronomy 18:13–19",
+        url: "https://thecityofthelivinggod.com/ccc-bible-lesson-december-2026/",
+        desc: "Daily Bible Reference Reminder for Friday, Dec 11, 2026 (6:00 PM): 1st Lesson — Deuteronomy 18:13–19. Read and reflect on the scripture reference before Power Day Service."
+      },
+      {
+        id: 603,
+        kind: "lessons",
+        title: "Lord's Day Devotional Service (Dec 13, 2026 — 10:00 AM & 6/7 PM)",
+        org: "CCC Bible Lesson 2026 • Daily Reference",
+        whatsapp: "",
+        phone: "",
+        eventDate: "2026-12-13",
+        eventTime: "10:00",
+        location: "Sunday • Dec 13, 2026",
+        category: "Sunday Service",
+        meta: "1st: Micah 5:1–9 • 2nd: Matthew 2:1–8",
+        highlight: "Ref: Micah 5:1–9 & Matthew 2:1–8",
+        url: "https://www.cccec.church/bible-lessons",
+        desc: "Sunday Bible Reference Reminder for Dec 13, 2026: 10:00 AM 1st Lesson — Micah 5:1–9; 2nd Lesson — Matthew 2:1–8; Evening 1st Lesson — Amos 9:8–15."
+      },
+      {
+        id: 604,
+        kind: "lessons",
+        title: "Wednesday Mercy Day Service (Dec 16, 2026 — 6:00 PM)",
+        org: "CCC Bible Lesson 2026 • Daily Reference",
+        whatsapp: "",
+        phone: "",
+        eventDate: "2026-12-16",
+        eventTime: "18:00",
+        location: "Wednesday • Dec 16, 2026",
+        category: "Wednesday Mercy",
+        meta: "1st Lesson: Jeremiah 31:31–38",
+        highlight: "Ref: Jeremiah 31:31–38",
+        url: "https://thecityofthelivinggod.com/ccc-bible-lesson-december-2026/",
+        desc: "Daily Bible Reference Reminder for Wednesday, Dec 16, 2026: 1st Lesson — Jeremiah 31:31–38. Tap Remind Me for a phone notification of the daily Bible reference."
+      },
+      {
+        id: 605,
+        kind: "lessons",
+        title: "Special Christmas Prayer & Lord's Day (Dec 18 & 20, 2026)",
+        org: "CCC Bible Lesson 2026 • Daily Reference",
+        whatsapp: "",
+        phone: "",
+        eventDate: "2026-12-20",
+        eventTime: "10:00",
+        location: "Dec 18–20, 2026",
+        category: "Sunday Service",
+        meta: "Dec 18: Isa 44:1–5 • Dec 20: Isa 66:15–24 & Rev 3:1–6",
+        highlight: "Ref: Isaiah 66:15–24; Rev 3:1–6",
+        url: "https://www.cccec.church/bible-lessons",
+        desc: "Bible Reference Reminder: Friday Dec 18 (Isaiah 44:1–5); Sunday Dec 20 10:00 AM (1st: Isaiah 66:15–24; 2nd: Revelation 3:1–6; 12:00 AM: Acts 4:8–12)."
+      },
+      {
+        id: 606,
+        kind: "lessons",
+        title: "Christmas Eve, Christmas Day & New Year's Eve (Dec 24, 25 & 31, 2026)",
+        org: "CCC Bible Lesson 2026 • Seasonal Reference",
+        whatsapp: "",
+        phone: "",
+        eventDate: "2026-12-25",
+        eventTime: "10:00",
+        location: "Dec 24, 25 & 31, 2026",
+        category: "Sunday Service",
+        meta: "Dec 25: Isa 11:1–9 & Luke 2:1–20",
+        highlight: "Ref: Isaiah 11:1–9; Luke 2:1–20",
+        url: "https://thecityofthelivinggod.com/ccc-bible-lesson-december-2026/",
+        desc: "Seasonal Bible Reference Reminder: Dec 24 Christmas Eve (Isaiah 42:1–9; Romans 15:8–13); Dec 25 Christmas Day (Isaiah 11:1–9; Luke 2:1–20; Evening: Isaiah 9:1–7); Dec 31 New Year's Eve (Isaiah 60:1–9; Ephesians 2:1–5)."
+      }
+    ];
+
+    const defaultLiturgy = [
+      {
+        id: 701,
+        kind: "liturgy",
+        title: "1. Opening Prayer, Procession & Lighting of Candles",
+        org: "Celestial Church of Christ Order of Service",
+        whatsapp: "",
+        phone: "",
+        location: "Sanctuary & Altar",
+        category: "Sunday Service",
+        meta: "Step 1 of Service",
+        highlight: "Procession • Candles • Kneeling",
+        url: "https://celestialchurch.com/document-category/order-of-service/",
+        desc: "Short opening prayer before procession, processional hymn, lighting of the altar candles, kneeling hymn and prayer, ringing/jingling of the bell, and opening praise hymn."
+      },
+      {
+        id: 702,
+        kind: "liturgy",
+        title: "2. Penitence, Psalms, Lord's Prayer & Sanctification",
+        org: "Celestial Church of Christ Order of Service",
+        whatsapp: "",
+        phone: "",
+        location: "Congregation",
+        category: "Sunday Service",
+        meta: "Step 2 of Service",
+        highlight: "Eyiba (3x) • Psalms • Lord's Prayer",
+        url: "https://www.scribd.com/document/867286497/Order-of-service",
+        desc: "Invocation (Eyiba), appointed Psalms (such as Psalm 51, 24, 118, or 20), Gloria, prayer for forgiveness of sins and sanctification, and the Lord's Prayer."
+      },
+      {
+        id: 703,
+        kind: "liturgy",
+        title: "3. Hymns, Bible Lessons, Sermon & Offerings",
+        org: "Celestial Church of Christ Order of Service",
+        whatsapp: "",
+        phone: "",
+        location: "Pulpit & Sanctuary",
+        category: "Sunday Service",
+        meta: "Step 3 of Service",
+        highlight: "1st & 2nd Lessons • Sermon • Offering",
+        url: "https://thecityofthelivinggod.com/ccc-bible-lesson-2026/",
+        desc: "Congregational and choir hymns, appointed 1st Bible Lesson (and 2nd Lesson on Sundays), sermon/exhortation, thanksgiving/tithes & offerings, and notices."
+      },
+      {
+        id: 704,
+        kind: "liturgy",
+        title: "4. Closing Prayer, Grace & Seven Halleluyahs",
+        org: "Celestial Church of Christ Order of Service",
+        whatsapp: "",
+        phone: "",
+        location: "Sanctuary & Four Corners",
+        category: "Sunday Service",
+        meta: "Step 4 of Service",
+        highlight: "Benediction • Seven Halleluyahs",
+        url: "https://www.scribd.com/document/867286497/Order-of-service",
+        desc: "Closing prayer, the Grace, recessional hymn, and seven Halleluyahs directed toward the four corners of the earth."
+      },
+      {
+        id: 705,
+        kind: "liturgy",
+        title: "5. Weekday Services (Wednesday Mercy & Friday Power)",
+        org: "Celestial Church of Christ Order of Service",
+        whatsapp: "",
+        phone: "",
+        location: "Weekday Liturgy",
+        category: "Weekday Service",
+        meta: "Wednesdays & Fridays",
+        highlight: "Mercy Day & Power Day Liturgy",
+        url: "https://celestialchurch.com/document-category/order-of-service/",
+        desc: "Simplified weekday service flow for Wednesday Mercy Day and Friday Power Day services featuring hymns, appointed Bible lesson, intercessory prayers, and benediction."
+      }
+    ];
+
+    const defaultConstitution = [
+      {
+        id: 801,
+        kind: "constitution",
+        title: "Sanctuary Reverence & Dress Code Rules",
+        org: "CCC Constitution & Code of Conduct",
+        whatsapp: "",
+        phone: "",
+        location: "Sanctuary & Premises",
+        category: "Code of Conduct",
+        meta: "Core Sanctuary Rules",
+        highlight: "Head Covered • No Shoes Inside",
+        url: "https://celestialchurch.com/about-us-2/our-code-of-conduct/",
+        desc: "Footwear is removed outside the sanctuary; female members keep heads covered and avoid lip/nail paint or transparent attire on church premises; no red or black garments except where professionally required; no phones, food, gum, or money spraying inside the sanctuary."
+      },
+      {
+        id: 802,
+        kind: "constitution",
+        title: "Altar Boundaries & Anointment Provisions",
+        org: "CCC Constitution & Code of Conduct",
+        whatsapp: "",
+        phone: "",
+        location: "Altar & Sanctuary",
+        category: "Altar & Worship",
+        meta: "Altar Governance",
+        highlight: "Anointed Access • Sacred Items",
+        url: "https://celestialchurch.com/about-us-2/our-code-of-conduct/",
+        desc: "Only anointed males may enter the altar; female members do not cross beyond the altar threshold or handle sacred altar items such as the sanctification water vessel, censer, or altar cross."
+      },
+      {
+        id: 803,
+        kind: "constitution",
+        title: "Dietary, Moral & Purity Standards",
+        org: "CCC Constitution & Code of Conduct",
+        whatsapp: "",
+        phone: "",
+        location: "Christian Living",
+        category: "Code of Conduct",
+        meta: "Moral & Dietary Rules",
+        highlight: "No Alcohol, Smoking or Pork",
+        url: "https://celestialchurch.com/about-us-2/our-code-of-conduct/",
+        desc: "Members abstain from adultery/fornication, alcohol, wine, tobacco/smoking, and eating pork or crawling animals, and observe sanctification after a woman's monthly cycle."
+      },
+      {
+        id: 804,
+        kind: "constitution",
+        title: "Church Structure, Sacraments & Annual Feasts",
+        org: "CCC Deed of Constitution (Promulgated March 29, 1980)",
+        whatsapp: "",
+        phone: "",
+        location: "International, Diocese, Parish",
+        category: "Church Governance",
+        meta: "Constitutional Framework",
+        highlight: "Pastor • Trustees • Annual Feasts",
+        url: "http://www.celestialchurchofchrist-worldwide.org/constitution.htm",
+        desc: "Outlines governance across the Pastor, Board of Trustees, Pastor in Council, General/Parochial Committees, parishes, sacraments (Baptism, Holy Communion, Washing of Feet), and annual observances (Christmas Eve Convocation, Easter Congregation, Harvest Thanksgiving, Holy Mary's Day)."
+      }
+    ];
+
+    function sendBibleLessonReminder(title, reference, dayLabel) {
+      triggerPhoneNotification(
+        `CCC Bible Reference Reminder (${dayLabel})`,
+        `${reference} — ${title}. Tap to open or read your Bible passage.`
+      );
+    }
+
+    function scheduleDailyBibleReminder() {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const matchingLesson = defaultLessons.find(l => l.eventDate >= todayIso) || defaultLessons[0];
+      sendBibleLessonReminder(matchingLesson.title, matchingLesson.highlight, matchingLesson.location);
+    }
+
+    let currentMode = "jobs";
+    let selectedOpportunity = {
+      kind: "job",
+      title: "",
+      org: "",
+      location: "",
+      whatsapp: ""
+    };
+
+    const defaultJobs = [
+      {
+        id: 101,
+        kind: "job",
+        title: "Delta State Live Vacancies (Warri, Effurun & Sapele)",
+        org: "Indeed Nigeria — Delta State Board",
+        whatsapp: "",
+        phone: "",
+        location: "Warri",
+        category: "All Sectors",
+        meta: "Live Daily Updates",
+        highlight: "Direct Employer Postings",
+        url: "https://ng.indeed.com/l-warri-jobs.html",
+        desc: "Browse active job openings across Warri, Effurun, and Sapele in engineering, banking, retail, administration, and logistics."
+      },
+      {
+        id: 102,
+        kind: "job",
+        title: "Sapele & Oghara Active Job Listings",
+        org: "Jooble Nigeria — Sapele Hub",
+        whatsapp: "",
+        phone: "",
+        location: "Sapele",
+        category: "All Sectors",
+        meta: "Updated Daily",
+        highlight: "Verified Local Roles",
+        url: "https://ng.jooble.org/jobs/Sapele%2C-Delta",
+        desc: "Aggregated active openings in Sapele and surrounding Delta communities across technical, retail, and education fields."
+      },
+      {
+        id: 103,
+        kind: "job",
+        title: "Asaba & Warri Verified Job Openings",
+        org: "BetaJob Nigeria — Delta Portal",
+        whatsapp: "",
+        phone: "",
+        location: "Asaba",
+        category: "Admin, Sales & Retail",
+        meta: "Live Board",
+        highlight: "Internships & Full-Time",
+        url: "https://betajob.ng/jobs?location=Delta%20(Asaba,%20Warri)",
+        desc: "Direct corporate, oil & gas internship, healthcare, and administrative vacancies across Asaba and Warri."
+      },
+      {
+        id: 104,
+        kind: "job",
+        title: "Warri & Ughelli Oil, Gas & Technical Roles",
+        org: "Careerjet Nigeria — Warri & Environs",
+        whatsapp: "",
+        phone: "",
+        location: "Ughelli",
+        category: "Oil, Gas & Engineering",
+        meta: "Live Board",
+        highlight: "Technical & HSE Roles",
+        url: "https://www.careerjet.com.ng/employment-jobs/Warri",
+        desc: "Search HSE officers, electrical technicians, maintenance engineers, and hospital/industrial staff in Warri and Ughelli."
+      },
+      {
+        id: 105,
+        kind: "job",
+        title: "Jobberman Delta State & South-South Vacancies",
+        org: "Jobberman Nigeria",
+        whatsapp: "",
+        phone: "",
+        location: "Delta State",
+        category: "All Sectors",
+        meta: "Nigeria's #1 Job Portal",
+        highlight: "Verified Employers",
+        url: "https://www.jobberman.com/jobs?q=Delta%20State",
+        desc: "Official Jobberman portal filtered for Delta State and neighboring South-South states (Edo, Rivers, Bayelsa)."
+      },
+      {
+        id: 106,
+        kind: "job",
+        title: "MyJobMag Delta State, Benin & Port Harcourt Jobs",
+        org: "MyJobMag Nigeria",
+        whatsapp: "",
+        phone: "",
+        location: "Benin City",
+        category: "All Sectors",
+        meta: "Daily Recruitment",
+        highlight: "Direct Company Emails & Forms",
+        url: "https://www.myjobmag.com/jobs-by-location/delta",
+        desc: "Direct company recruitment notices across Delta State, Benin City, Yenagoa, and Port Harcourt."
+      }
+    ];
+
+    const defaultScholarships = [
+      {
+        id: 201,
+        kind: "scholarship",
+        title: "Islamic Development Bank (IsDB) Scholarship Programme",
+        org: "Islamic Development Bank (Official Portal)",
+        whatsapp: "",
+        phone: "",
+        location: "Global (Member Countries)",
+        category: "Undergraduate, Masters & PhD",
+        meta: "Annual Cycle • Jan Deadline",
+        highlight: "Fully Funded",
+        url: "https://www.isdb.org/scholarships",
+        desc: "Official IsDB scholarship portal offering full tuition, monthly stipend, health insurance, and return airfare."
+      },
+      {
+        id: 202,
+        kind: "scholarship",
+        title: "Erasmus Mundus Joint Masters Catalogue",
+        org: "European Union (Official EACEA Portal)",
+        whatsapp: "",
+        phone: "",
+        location: "Europe",
+        category: "Masters",
+        meta: "Annual Cycle • Oct–Feb",
+        highlight: "Full Tuition + €1,400/mo Stipend",
+        url: "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+        desc: "Official European Union catalogue of fully funded joint master's programs across multiple European universities."
+      },
+      {
+        id: 203,
+        kind: "scholarship",
+        title: "Commonwealth Scholarships (UK FCDO)",
+        org: "Commonwealth Scholarship Commission in the UK",
+        whatsapp: "",
+        phone: "",
+        location: "United Kingdom (Europe)",
+        category: "Masters & PhD",
+        meta: "Official UK Government Award",
+        highlight: "Fully Funded (Airfare, Tuition & Stipend)",
+        url: "https://cscuk.fcdo.gov.uk/about-us/scholarships/",
+        desc: "Official UK scholarship portal for students from Commonwealth countries including Nigeria."
+      },
+      {
+        id: 204,
+        kind: "scholarship",
+        title: "Chevening UK Government Scholarships",
+        org: "UK Foreign, Commonwealth & Development Office",
+        whatsapp: "",
+        phone: "",
+        location: "United Kingdom (Europe)",
+        category: "Masters",
+        meta: "Official Chevening Portal",
+        highlight: "Fully Funded 1-Year Master's",
+        url: "https://www.chevening.org/scholarships/",
+        desc: "Covers university tuition fees, monthly living allowance, travel costs, and arrival allowance in the UK."
+      },
+      {
+        id: 205,
+        kind: "scholarship",
+        title: "Mastercard Foundation Scholars Program",
+        org: "Mastercard Foundation",
+        whatsapp: "",
+        phone: "",
+        location: "Global (Africa, North America, Europe)",
+        category: "Undergraduate & Masters",
+        meta: "Official Partner Universities",
+        highlight: "Comprehensive Funding & Leadership Support",
+        url: "https://mastercardfdn.org/en/what-we-do/our-programs/scholars-program/",
+        desc: "Official portal listing partner institutions offering full scholarships for talented African students."
+      },
+      {
+        id: 206,
+        kind: "scholarship",
+        title: "World Bank Graduate Scholarship Program (JJ/WBGSP)",
+        org: "World Bank Group",
+        whatsapp: "",
+        phone: "",
+        location: "Global (Participating Universities)",
+        category: "Masters",
+        meta: "Official World Bank Portal",
+        highlight: "Tuition, Airfare & Monthly Subsistence",
+        url: "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+        desc: "Official World Bank scholarship portal for developing country professionals pursuing development-related master's degrees."
+      },
+      {
+        id: 207,
+        kind: "scholarship",
+        title: "DAAD German Academic Exchange Service Scholarships",
+        org: "DAAD Germany (Official Database)",
+        whatsapp: "",
+        phone: "",
+        location: "Germany (Europe)",
+        category: "Undergraduate, Masters & PhD",
+        meta: "Official German Portal",
+        highlight: "Funded Study & Research in Germany",
+        url: "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+        desc: "Official German government database of scholarships for international students and researchers."
+      },
+      {
+        id: 208,
+        kind: "scholarship",
+        title: "TaiwanICDF International Higher Education Scholarship",
+        org: "TaiwanICDF Official Portal",
+        whatsapp: "",
+        phone: "",
+        location: "Taiwan (Asia)",
+        category: "Undergraduate, Masters & PhD",
+        meta: "Annual Cycle • Jan–Mar",
+        highlight: "Fully Funded (Tuition, Housing, Airfare & Stipend)",
+        url: "https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2",
+        desc: "Official TaiwanICDF scholarship program in partnership with top Taiwanese universities."
+      }
+    ];
+
+    const defaultEvents = [
+      {
+        id: 301,
+        kind: "event",
+        title: "Parish Annual Harvest & Thanksgiving Service",
+        org: "CCC Luli Parish Sapele",
+        whatsapp: "2348037221150",
+        phone: "+234 803 722 1150 (ccc luli parish desk sapele)",
+        eventDate: "2026-12-20",
+        eventTime: "10:00",
+        location: "No. 18 Ogaga Omuvwie Cres, Sapele, Delta State",
+        category: "Harvest Thanksgiving",
+        meta: "Date: 2026-12-20 • 10:00",
+        highlight: "2026-12-20 at 10:00 • Harvest Thanksgiving",
+        url: mapsSearchUrl("Celestial Church of Christ Sapele Delta"),
+        desc: "Parish harvest thanksgiving with processional hymns, scripture readings, bazaar/harvest offerings, and fellowship. Contact ccc luli parish desk sapele (+234 803 722 1150) for information."
+      },
+      {
+        id: 302,
+        kind: "event",
+        title: "Midweek Prayer, Prophecy & Choir Vigil",
+        org: "CCC Luli Parish Empowerment Room",
+        whatsapp: "2348037221150",
+        phone: "+234 803 722 1150",
+        location: "Sapele, Delta State",
+        category: "Church Program",
+        meta: "Weekly Program",
+        highlight: "Prayer & Spiritual Empowerment",
+        url: mapsSearchUrl("Celestial Church of Christ the Temple of God Parish Sapele"),
+        desc: "Weekly parish prayer session, bible study, and empowerment announcements. Tap Notify Phone to trigger a phone reminder."
+      },
+      {
+        id: 303,
+        kind: "event",
+        title: "Youth & Empowerment Seminar + Harvest Preparation",
+        org: "CCC Luli Parish Desk",
+        whatsapp: "2348037221150",
+        phone: "+234 803 722 1150",
+        location: "Sapele & Environs",
+        category: "Harvest & Youth Program",
+        meta: "Community Outreach",
+        highlight: "Career, Skills & Harvest Planning",
+        url: mapsSearchUrl("Sapele Delta State"),
+        desc: "Career guidance, vocational skills, and upcoming harvest planning updates coordinated via ccc luli parish desk sapele."
+      }
+    ];
+
+    const defaultDirectory = [
+      {
+        id: 401,
+        kind: "directory",
+        title: "Celestial Church of Christ the Temple of God Parish",
+        org: "Celestial Church of Christ",
+        whatsapp: "",
+        phone: "+234 915 772 6200",
+        location: "No. 18 Ogaga Omuvwie Cres, Sapele 331107, Delta State",
+        category: "Celestial Church",
+        meta: "Google Maps Listed",
+        highlight: "Place of Worship",
+        url: mapsSearchUrl("Celestial Church of Christ the Temple of God Parish 18 Ogaga Omuvwie Cres Sapele Delta"),
+        desc: "Nearby Celestial Church of Christ parish in Sapele with Google Maps location and contact number."
+      },
+      {
+        id: 402,
+        kind: "directory",
+        title: "Celestial Church Parish (Sapele VJRW+FPF)",
+        org: "Celestial Church of Christ",
+        whatsapp: "2348037221150",
+        phone: "+234 803 722 1150",
+        location: "VJRW+FPF, Sapele 331107, Delta State",
+        category: "Celestial Church",
+        meta: "Google Maps Plus Code",
+        highlight: "Parish Desk Available",
+        url: mapsSearchUrl("VJRW+FPF Sapele Delta Nigeria"),
+        desc: "Celestial Church location in Sapele; tap Google Maps for directions or message ccc luli parish desk sapele."
+      },
+      {
+        id: 403,
+        kind: "directory",
+        title: "Sapele Division Police Headquarters",
+        org: "Nigeria Police Force — Delta Command",
+        whatsapp: "",
+        phone: "+234 816 368 6888",
+        location: "Sapele 331107, Delta State (Delta Command Control: 0803 668 4974)",
+        category: "Police Station",
+        meta: "Emergency & Security",
+        highlight: "Divisional Headquarters",
+        url: mapsSearchUrl("Sapele Police Station Sapele Delta State"),
+        desc: "Divisional police headquarters in Sapele. Use Google Maps for route directions or call the listed division/command numbers."
+      },
+      {
+        id: 404,
+        kind: "directory",
+        title: "Ofuma Police Division",
+        org: "Nigeria Police Force — Delta Command",
+        whatsapp: "",
+        phone: "+234 803 551 2583",
+        location: "Ofuma Rd, Sapele 331107, Delta State",
+        category: "Police Station",
+        meta: "Emergency & Security",
+        highlight: "Divisional Station",
+        url: mapsSearchUrl("Ofuma Police Station Ofuma Rd Sapele Delta"),
+        desc: "Police divisional station along Ofuma Road, Sapele, with Google Maps directions and contact line."
+      },
+      {
+        id: 405,
+        kind: "directory",
+        title: "General Hospital Sapele",
+        org: "Delta State Public Healthcare",
+        whatsapp: "",
+        phone: "+234 803 634 0915",
+        location: "Market Road, Sapele, Delta State",
+        category: "Healthcare Facility",
+        meta: "Hospital & Medical Care",
+        highlight: "General Hospital",
+        url: mapsSearchUrl("General Hospital Market Road Sapele Delta"),
+        desc: "Government general healthcare facility on Market Road, Sapele, with Google Maps navigation and contact number."
+      },
+      {
+        id: 406,
+        kind: "directory",
+        title: "Okparavero Memorial Hospital",
+        org: "Private Hospital & Emergency Care",
+        whatsapp: "",
+        phone: "+234 705 141 0349",
+        location: "159 Sapele-Warri Road, Amukpe, Sapele, Delta State",
+        category: "Healthcare Facility",
+        meta: "Emergency: +234 704 317 6086",
+        highlight: "Hospital & Emergency Line",
+        url: mapsSearchUrl("Okparavero Memorial Hospital 159 Sapele-Warri Road Sapele"),
+        desc: "Hospital along Sapele-Warri Road with main and emergency contact lines plus Google Maps location."
+      },
+      {
+        id: 407,
+        kind: "directory",
+        title: "Lana Hospital Sapele",
+        org: "Private Specialist Healthcare",
+        whatsapp: "",
+        phone: "+234 803 812 5940",
+        location: "48 Atufe Road (off Okpe Road), Sapele, Delta State",
+        category: "Healthcare Facility",
+        meta: "Specialist & General Care",
+        highlight: "Hospital & Clinic",
+        url: mapsSearchUrl("Lana Hospital 48 Atufe Road Sapele Delta"),
+        desc: "Specialist healthcare facility on Atufe Road, Sapele, with contact line and Google Maps directions."
+      },
+      {
+        id: 408,
+        kind: "directory",
+        title: "Jerou Hospital / Clinic & Maternity",
+        org: "Medical & Maternity Facility",
+        whatsapp: "",
+        phone: "+234 803 642 4846",
+        location: "Fabulous Hotel Road, Okirighwre, Sapele, Delta State",
+        category: "Healthcare Facility",
+        meta: "Medical & Maternity",
+        highlight: "Hospital & Maternity",
+        url: mapsSearchUrl("Jerou Hospital Okirighwre Sapele Delta"),
+        desc: "Healthcare and maternity facility in Okirighwre, Sapele, with phone contact and Google Maps location."
+      }
+    ];
+
+    const baseSourcedItems = [
+      ...defaultJobs,
+      ...defaultScholarships,
+      ...defaultEvents,
+      ...defaultHymns,
+      ...defaultLessons,
+      ...defaultLiturgy,
+      ...defaultConstitution,
+      ...defaultDirectory
+    ];
+
+    let items = JSON.parse(localStorage.getItem("cccLuliEmpowermentRoomV5")) || baseSourcedItems;
+
+    function saveItems() {
+      localStorage.setItem("cccLuliEmpowermentRoomV5", JSON.stringify(items));
+    }
+
+    function normalizePhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.startsWith("0") && digits.length === 11) {
+        digits = "234" + digits.slice(1);
+      }
+      return digits;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+    }
+
+    function populateFilters() {
+      const locSelect = document.getElementById("locationSelect");
+      const catSelect = document.getElementById("categorySelect");
+      const kwInput = document.getElementById("keywordInput");
+
+      if (currentMode === "jobs") {
+        kwInput.placeholder = "Search job title, skill, or city (e.g., Engineer, Warri, Sapele)...";
+        locSelect.innerHTML = `
+          <option value="ALL">All Locations (Delta & Environs)</option>
+          <option value="Warri">Warri & Effurun</option>
+          <option value="Sapele">Sapele & Oghara</option>
+          <option value="Asaba">Asaba & Environs</option>
+          <option value="Ughelli">Ughelli & Environs</option>
+          <option value="Delta">All Delta State</option>
+          <option value="Benin">Benin City (Edo)</option>
+        `;
+        catSelect.innerHTML = `
+          <option value="ALL">All Job Sectors</option>
+          <option value="All Sectors">Multi-Sector Portals</option>
+          <option value="Oil, Gas & Engineering">Oil, Gas & Engineering</option>
+          <option value="Admin, Sales & Retail">Admin, Sales & Retail</option>
+        `;
+        document.getElementById("externalBar").innerHTML = `
+          <span class="live-boards-title">Instant Live Search on Verified Nigerian Job Websites (uses your keyword & location above):</span>
+          <div class="board-links">
+            <button onclick="searchExternalJobs('indeed')">Search Indeed Nigeria</button>
+            <button onclick="searchExternalJobs('jobberman')">Search Jobberman</button>
+            <button onclick="searchExternalJobs('myjobmag')">Search MyJobMag</button>
+            <button onclick="searchExternalJobs('jooble')">Search Jooble Nigeria</button>
+            <button onclick="searchExternalJobs('careerjet')">Search Careerjet NG</button>
+            <button onclick="searchExternalJobs('linkedin')">Search LinkedIn Jobs</button>
+          </div>
+        `;
+      } else if (currentMode === "scholarships") {
+        kwInput.placeholder = "Search scholarship, country, university, or degree level...";
+        locSelect.innerHTML = `
+          <option value="ALL">All Regions Worldwide</option>
+          <option value="Global">Global / Multi-Region</option>
+          <option value="Europe">Europe</option>
+          <option value="United Kingdom">United Kingdom</option>
+          <option value="Germany">Germany</option>
+          <option value="Taiwan">Asia / Taiwan</option>
+        `;
+        catSelect.innerHTML = `
+          <option value="ALL">All Study Levels</option>
+          <option value="Undergraduate">Undergraduate</option>
+          <option value="Masters">Masters</option>
+          <option value="PhD">PhD</option>
+        `;
+        document.getElementById("externalBar").innerHTML = `
+          <span class="live-boards-title">Verified Worldwide Scholarship Databases & Official Portals:</span>
+          <div class="board-links">
+            <a href="https://www.scholars4dev.com/" target="_blank" rel="noopener noreferrer">Scholars4Dev</a>
+            <a href="https://www.internationalscholarships.com/" target="_blank" rel="noopener noreferrer">InternationalScholarships.com</a>
+            <a href="https://www.iefa.org/" target="_blank" rel="noopener noreferrer">IEFA Financial Aid</a>
+            <a href="https://www.opportunitiesforafricans.com/category/scholarships/" target="_blank" rel="noopener noreferrer">Opportunities For Africans</a>
+            <a href="https://www.afterschoolafrica.com/scholarships/" target="_blank" rel="noopener noreferrer">AfterSchoolAfrica</a>
+            <a href="https://www.youthop.com/scholarships" target="_blank" rel="noopener noreferrer">Youth Opportunities</a>
+          </div>
+        `;
+      } else if (currentMode === "events") {
+        kwInput.placeholder = "Search church program, harvest thanksgiving, vigil, or parish...";
+        locSelect.innerHTML = `
+          <option value="ALL">All Locations</option>
+          <option value="Sapele">Sapele</option>
+          <option value="Delta">Delta State</option>
+        `;
+        catSelect.innerHTML = `
+          <option value="ALL">All Programs & Harvests</option>
+          <option value="Harvest">Harvest Thanksgiving</option>
+          <option value="Church Program">Church Programs</option>
+        `;
+        document.getElementById("externalBar").innerHTML = `
+          <span class="live-boards-title">Church Program & Parish Harvest Uploads, Schedule & Phone Notifications:</span>
+          <div class="board-links">
+            <button onclick="openUploadPreset('Church Program')">⛪ Upload Church Program</button>
+            <button onclick="openUploadPreset('Harvest Thanksgiving')">🌾 Upload Parish Harvest</button>
+            <button onclick="openFlyerUpload()">🖼️ Publish Harvest / Program Flyer</button>
+            <button onclick="requestPhoneNotificationPermission()">🔔 Enable Phone Notifications</button>
+            <button onclick="sendHarvestReminder('CCC Luli Parish Harvest & Church Programs', 'Sunday Thanksgiving & Weekly Programs', 'Sapele, Delta State')">📲 Send Test Phone Alert</button>
+          </div>
+        `;
+      } else if (currentMode === "hymns") {
+        kwInput.placeholder = "Search hymn number, English/Yoruba lyrics, procession, or candle...";
+        locSelect.innerHTML = `
+          <option value="ALL">All Versions (EN & YO)</option>
+          <option value="English">English</option>
+          <option value="Yoruba">Yoruba</option>
+        `;
+        catSelect.innerHTML = `
+          <option value="ALL">All Hymns</option>
+          <option value="English & Yoruba">English & Yoruba</option>
+        `;
+        document.getElementById("externalBar").innerHTML = `
+          <span class="live-boards-title">Celestial Church of Christ Hymns (English & Yoruba Versions):</span>
+          <div class="board-links">
+            <a href="https://ccclessons.com/hymns" target="_blank" rel="noopener noreferrer">📖 CCC Hymns (English)</a>
+            <a href="https://www.ccchymns.sogapps.com/hymnBook/hymns/English" target="_blank" rel="noopener noreferrer">🎶 Full English Hymn Index</a>
+            <a href="https://celestialweekly.com/wp-content/uploads/2017/04/CCC-Hymns.pdf" target="_blank" rel="noopener noreferrer">📄 English & Yoruba Hymns PDF</a>
+            <a href="https://cccglp.com/current-hymns/" target="_blank" rel="noopener noreferrer">🕯️ Procession & Candle Hymns</a>
+          </div>
+        `;
+      } else if (currentMode === "lessons") {
+        kwInput.placeholder = "Search Bible book/chapter, December date, Mercy, Power, or Sunday...";
+        locSelect.innerHTML = `
+          <option value="ALL">All December 2026 Dates</option>
+          <option value="Dec 9">Dec 9, 2026</option>
+          <option value="Dec 11">Dec 11, 2026</option>
+          <option value="Dec 13">Dec 13, 2026</option>
+          <option value="Dec 16">Dec 16, 2026</option>
+          <option value="Dec 18">Dec 18–20, 2026</option>
+          <option value="Dec 24">Dec 24–31, 2026</option>
+        `;
+        catSelect.innerHTML = `
+          <option value="ALL">All Service Lessons</option>
+          <option value="Wednesday Mercy">Wednesday Mercy</option>
+          <option value="Friday Power">Friday Power</option>
+          <option value="Sunday Service">Sunday & Feast Lessons</option>
+        `;
+        document.getElementById("externalBar").innerHTML = `
+          <span class="live-boards-title">CCC Bible Lesson & Daily Bible Reference Reminders:</span>
+          <div class="board-links">
+            <button onclick="requestPhoneNotificationPermission()">🔔 Enable Phone Reminders</button>
+            <button onclick="scheduleDailyBibleReminder()">⏰ Remind Daily Bible Reference Now</button>
+            <a href="https://www.cccec.church/bible-lessons" target="_blank" rel="noopener noreferrer">📖 CCC Bible Lessons 2026</a>
+            <a href="https://thecityofthelivinggod.com/ccc-bible-lesson-december-2026/" target="_blank" rel="noopener noreferrer">📅 December 2026 Readings</a>
+          </div>
+        `;
+      } else if (currentMode === "liturgy") {
+        kwInput.placeholder = "Search order of service step, prayer, psalm, lesson, or Halleluyah...";
+        locSelect.innerHTML = `
+          <option value="ALL">All Service Parts</option>
+          <option value="Sanctuary">Sanctuary & Altar</option>
+          <option value="Congregation">Congregation</option>
+          <option value="Weekday">Weekday Liturgy</option>
+        `;
+        catSelect.innerHTML = `
+          <option value="ALL">All Orders of Service</option>
+          <option value="Sunday Service">Sunday Service</option>
+          <option value="Weekday Service">Weekday Service</option>
+        `;
+        document.getElementById("externalBar").innerHTML = `
+          <span class="live-boards-title">Celestial Church of Christ Order of Service Guides:</span>
+          <div class="board-links">
+            <a href="https://celestialchurch.com/document-category/order-of-service/" target="_blank" rel="noopener noreferrer">📜 Official Order of Service Guides</a>
+            <a href="https://www.scribd.com/document/867286497/Order-of-service" target="_blank" rel="noopener noreferrer">📖 Sunday Service Liturgy</a>
+          </div>
+        `;
+      } else if (currentMode === "constitution") {
+        kwInput.placeholder = "Search constitution rule, altar, dress code, dietary, or governance...";
+        locSelect.innerHTML = `
+          <option value="ALL">All Sections</option>
+          <option value="Sanctuary">Sanctuary & Premises</option>
+          <option value="Altar">Altar & Sanctuary</option>
+          <option value="Christian Living">Christian Living</option>
+          <option value="International">Governance & Structure</option>
+        `;
+        catSelect.innerHTML = `
+          <option value="ALL">All Constitutional Topics</option>
+          <option value="Code of Conduct">Code of Conduct</option>
+          <option value="Altar & Worship">Altar & Worship</option>
+          <option value="Church Governance">Church Governance</option>
+        `;
+        document.getElementById("externalBar").innerHTML = `
+          <span class="live-boards-title">Celestial Church of Christ Constitution & Code of Conduct:</span>
+          <div class="board-links">
+            <a href="https://celestialchurch.com/about-us-2/our-code-of-conduct/" target="_blank" rel="noopener noreferrer">⚖️ Official Code of Conduct</a>
+            <a href="http://www.celestialchurchofchrist-worldwide.org/constitution.htm" target="_blank" rel="noopener noreferrer">📘 CCC Constitution Overview</a>
+          </div>
+        `;
+      } else {
+        kwInput.placeholder = "Search Celestial church, police station, hospital, road, or contact...";
+        locSelect.innerHTML = `
+          <option value="ALL">All Locations</option>
+          <option value="Sapele">Sapele</option>
+          <option value="Okpe Road">Okpe Road / Atufe</option>
+          <option value="Market Road">Market Road</option>
+          <option value="Ofuma">Ofuma Road</option>
+        `;
+        catSelect.innerHTML = `
+          <option value="ALL">All Places (Churches, Police & Health)</option>
+          <option value="Celestial Church">Celestial Churches</option>
+          <option value="Police Station">Police Stations</option>
+          <option value="Healthcare Facility">Healthcare Facilities</option>
+        `;
+        document.getElementById("externalBar").innerHTML = `
+          <span class="live-boards-title">Quick Google Maps Searches for Sapele & Environs:</span>
+          <div class="board-links">
+            <a href="${mapsSearchUrl('Celestial Church of Christ Sapele Delta')}" target="_blank" rel="noopener noreferrer">🗺️ Celestial Churches on Google Maps</a>
+            <a href="${mapsSearchUrl('Police Station Sapele Delta State')}" target="_blank" rel="noopener noreferrer">🚔 Police Stations on Google Maps</a>
+            <a href="${mapsSearchUrl('Hospitals and Clinics Sapele Delta State')}" target="_blank" rel="noopener noreferrer">🏥 Healthcare Facilities on Google Maps</a>
+            <button onclick="openPostWithKind('directory')">+ Add Location to Directory</button>
+          </div>
+        `;
+      }
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById("tabJobs").classList.toggle("active", mode === "jobs");
+      document.getElementById("tabScholarships").classList.toggle("active", mode === "scholarships");
+      document.getElementById("tabEvents").classList.toggle("active", mode === "events");
+      document.getElementById("tabHymns").classList.toggle("active", mode === "hymns");
+      document.getElementById("tabLessons").classList.toggle("active", mode === "lessons");
+      document.getElementById("tabLiturgy").classList.toggle("active", mode === "liturgy");
+      document.getElementById("tabConstitution").classList.toggle("active", mode === "constitution");
+      document.getElementById("tabDirectory").classList.toggle("active", mode === "directory");
+          let currentFlyerData = "";
+
+    function handleFlyerFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentFlyerData = e.target.result || "";
+        const urlInput = document.getElementById("newFlyerUrl");
+        if (urlInput) urlInput.value = "";
+        showFlyerPreview(currentFlyerData);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleFlyerUrlInput() {
+      const urlVal = (document.getElementById("newFlyerUrl")?.value || "").trim();
+      if (urlVal) {
+        currentFlyerData = urlVal;
+        showFlyerPreview(urlVal);
+      } else if (!document.getElementById("newFlyerFile")?.files?.length) {
+        clearFlyerSelection();
+      }
+    }
+
+    function showFlyerPreview(src) {
+      const wrap = document.getElementById("flyerPreviewWrap");
+      const img = document.getElementById("flyerPreviewImg");
+      if (wrap && img && src) {
+        img.src = src;
+        wrap.style.display = "block";
+      }
+    }
+
+    function clearFlyerSelection() {
+      currentFlyerData = "";
+      const fileInput = document.getElementById("newFlyerFile");
+      const urlInput = document.getElementById("newFlyerUrl");
+      const wrap = document.getElementById("flyerPreviewWrap");
+      const img = document.getElementById("flyerPreviewImg");
+      if (fileInput) fileInput.value = "";
+      if (urlInput) urlInput.value = "";
+      if (img) img.src = "";
+      if (wrap) wrap.style.display = "none";
+    }
+
+    function openFlyerUpload() {
+      openUploadPreset("Harvest Thanksgiving");
+      setTimeout(() => {
+        document.getElementById("newFlyerFile")?.focus();
+      }, 100);
+    }
+
+    function viewFlyerModal(title, meta, src) {
+      document.getElementById("flyerModalTitle").textContent = title + " — Flyer";
+      document.getElementById("flyerModalMeta").textContent = meta || "Parish Harvest & Program Flyer";
+      document.getElementById("flyerModalImg").src = src;
+      const dl = document.getElementById("flyerDownloadLink");
+      if (dl) dl.href = src;
+      openModal("flyerModal");
+    }
+
+    populateFilters();
+      renderItems();
+    }
+
+    function renderItems() {
+      const keyword = document.getElementById("keywordInput").value.toLowerCase().trim();
+      const location = document.getElementById("locationSelect").value;
+      const category = document.getElementById("categorySelect").value;
+      const grid = document.getElementById("itemGrid");
+
+      const modeItems = items.filter(item => item.kind === currentMode);
+
+      const filtered = modeItems.filter(item => {
+        const matchesKeyword =
+          !keyword ||
+          item.title.toLowerCase().includes(keyword) ||
+          item.org.toLowerCase().includes(keyword) ||
+          item.location.toLowerCase().includes(keyword) ||
+          (item.phone || "").toLowerCase().includes(keyword) ||
+          item.desc.toLowerCase().includes(keyword);
+        const matchesLocation =
+          location === "ALL" || item.location.toLowerCase().includes(location.toLowerCase());
+        const matchesCategory =
+          category === "ALL" || item.category.toLowerCase().includes(category.toLowerCase());
+        return matchesKeyword && matchesLocation && matchesCategory;
+      });
+
+      const headingMap = {
+        jobs: "Verified Delta State & Environs Job Portals",
+        scholarships: "Genuine Global Scholarships Worldwide",
+        events: "Church Programs & Harvest Announcements",
+        hymns: "Celestial Hymns (English & Yoruba Versions)",
+        lessons: "Celestial Bible Lesson & Daily Reference Reminders",
+        liturgy: "Celestial Order of Service",
+        constitution: "Celestial Constitution & Code of Conduct",
+        directory: "Nearby Celestial Churches, Police Stations & Healthcare Facilities"
+      };
+
+      document.getElementById("resultsTitle").innerHTML =
+        `${headingMap[currentMode]} (<span id="itemCount">${filtered.length}</span>)`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; background: #fff; border-radius: 12px; border: 1px solid var(--border);">
+            <h3 style="margin-bottom: 0.4rem;">No matching item on the board</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">Try resetting filters or use the Google Maps / job search links above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isScholarship = item.kind === "scholarship";
+        const isEvent = item.kind === "event";
+        const isPolice = item.category.toLowerCase().includes("police");
+        const isHealth = item.category.toLowerCase().includes("health") || item.category.toLowerCase().includes("hospital");
+        const cleanWa = normalizePhone(item.whatsapp);
+        const mapHref = item.url || mapsSearchUrl(`${item.title} ${item.location}`);
+        const dirHref = mapsDirUrl(`${item.title} ${item.location}`);
+
+        let badgeClass = "";
+        if (isScholarship) badgeClass = "tag-scholarship";
+        else if (isEvent) badgeClass = "tag-event";
+        else if (isPolice) badgeClass = "tag-police";
+        else if (isHealth) badgeClass = "tag-health";
+
+        let buttonsHtml = "";
+        if (item.kind === "directory") {
+          buttonsHtml += `<a class="btn btn-primary btn-sm" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>`;
+          buttonsHtml += `<a class="btn btn-outline btn-sm" style="color:var(--primary-dark); border-color:#cbd5e1;" href="${escapeHtml(dirHref)}" target="_blank" rel="noopener noreferrer">Directions</a>`;
+          if (item.phone) {
+            const telDigits = item.phone.replace(/[^\d+]/g, "");
+            buttonsHtml += `<a class="btn btn-accent btn-sm" href="tel:${escapeHtml(telDigits)}">📞 Call</a>`;
+          }
+          if (cleanWa) {
+            buttonsHtml += `<button class="btn btn-whatsapp btn-sm" onclick="openWhatsAppApply('${item.kind}', '${escapeJs(item.title)}', '${escapeJs(item.org)}', '${escapeJs(item.location)}', '${cleanWa}')">WhatsApp</button>`;
+          }
+        } else if (item.kind === "event") {
+          if (item.flyer) {
+            buttonsHtml += `<button class="btn btn-primary btn-sm" onclick="viewFlyerModal('${escapeJs(item.title)}', '${escapeJs(item.highlight)}', '${escapeJs(item.flyer)}')">🖼️ Flyer</button>`;
+          }
+          buttonsHtml += `<button class="btn btn-accent btn-sm" onclick="sendHarvestReminder('${escapeJs(item.title)}', '${escapeJs(item.highlight)}', '${escapeJs(item.location)}')">🔔 Notify Phone</button>`;
+          if (mapHref) {
+            buttonsHtml += `<a class="btn btn-primary btn-sm" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer">🗺️ Map</a>`;
+          }
+          if (item.phone) {
+            const telMatch = item.phone.match(/\+?\d[\d\s-]{6,}/);
+            if (telMatch) {
+              buttonsHtml += `<a class="btn btn-outline btn-sm" style="color:var(--primary-dark); border-color:#cbd5e1;" href="tel:${escapeHtml(telMatch[0].replace(/[^\d+]/g, ''))}">📞 Info Call</a>`;
+            }
+          }
+          if (cleanWa) {
+            buttonsHtml += `<a class="btn btn-whatsapp btn-sm" href="https://wa.me/${cleanWa}?text=${encodeURIComponent('Hello, inquiring for information on ' + item.title + ' (' + item.org + ') at ' + item.location)}" target="_blank" rel="noopener noreferrer">WhatsApp Info</a>`;
+          }
+        } else if (item.kind === "lessons") {
+          buttonsHtml += `<button class="btn btn-accent btn-sm" onclick="sendBibleLessonReminder('${escapeJs(item.title)}', '${escapeJs(item.highlight)}', '${escapeJs(item.location)}')">⏰ Remind Ref</button>`;
+          if (item.url) {
+            buttonsHtml += `<a class="btn btn-primary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">📖 Lesson Source</a>`;
+          }
+        } else if (item.kind === "hymns" || item.kind === "liturgy" || item.kind === "constitution") {
+          if (item.url) {
+            buttonsHtml += `<a class="btn btn-primary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">📖 View Reference</a>`;
+          }
+        } else {
+          if (item.url) {
+            buttonsHtml += `<a class="btn btn-primary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Visit Official Site</a>`;
+          }
+          if (cleanWa) {
+            buttonsHtml += `<button class="btn btn-whatsapp btn-sm" onclick="openWhatsAppApply('${item.kind}', '${escapeJs(item.title)}', '${escapeJs(item.org)}', '${escapeJs(item.location)}', '${cleanWa}')">Apply via WhatsApp</button>`;
+          }
+        }
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="tag-category ${badgeClass}">${escapeHtml(item.category)}</span>
+                <span class="tag-meta">${escapeHtml(item.meta)}</span>
+              </div>
+              ${(item.kind === "event" && item.flyer) ? `<div style="margin-bottom:0.65rem; border-radius:8px; overflow:hidden; border:1px solid var(--border); background:#f8fafc; cursor:pointer;" onclick="viewFlyerModal('${escapeJs(item.title)}', '${escapeJs(item.highlight)}', '${escapeJs(item.flyer)}')" title="Tap to view full flyer"><img src="${escapeHtml(item.flyer)}" alt="${escapeHtml(item.title)} Flyer" style="width:100%; max-height:190px; object-fit:cover; display:block;" /></div>` : ""}
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <div class="card-org">${escapeHtml(item.org)}</div>
+              ${(item.eventDate || item.eventTime) ? `<div class="card-phone">🗓️ Date & Time: ${escapeHtml([item.eventDate, item.eventTime].filter(Boolean).join(" • "))}</div>` : ""}
+              <div class="card-location">📍 Address: ${escapeHtml(item.location)}</div>
+              ${item.phone ? `<div class="card-phone">☎️ Info Contact: ${escapeHtml(item.phone)}</div>` : ""}
+              <p class="card-desc">${escapeHtml(item.desc)}</p>
+            </div>
+            <div class="card-footer">
+              <span class="highlight-val">${escapeHtml(item.highlight)}</span>
+              <div class="action-group">
+                ${buttonsHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function openPostWithKind(kind) {
+      document.getElementById("newKind").value = kind;
+      togglePostFields();
+      openModal("postModal");
+    }
+
+    function applyProgramTypePreset() {
+      const progType = document.getElementById("newProgramType")?.value || "Church Program";
+      const catInput = document.getElementById("newCategory");
+      const hlInput = document.getElementById("newHighlight");
+      const titleInput = document.getElementById("newTitle");
+      if (progType === "Harvest Thanksgiving") {
+        catInput.value = "Harvest Thanksgiving";
+        hlInput.placeholder = "e.g., Annual Harvest & Bazaar";
+        titleInput.placeholder = "e.g., Parish Annual Harvest Thanksgiving Service";
+      } else {
+        catInput.value = "Church Program";
+        hlInput.placeholder = "e.g., Friday Midnight Vigil / Sunday Service";
+        titleInput.placeholder = "e.g., Friday Power Vigil & Revival Service";
+      }
+    }
+
+    function openUploadPreset(programType) {
+      document.getElementById("newKind").value = "event";
+      togglePostFields();
+      const progSelect = document.getElementById("newProgramType");
+      if (progSelect) {
+        progSelect.value = programType;
+      }
+      applyProgramTypePreset();
+      openModal("postModal");
+    }
+
+    function togglePostFields() {
+      const kind = document.getElementById("newKind").value;
+      const catInput = document.getElementById("newCategory");
+      const hlInput = document.getElementById("newHighlight");
+      const harvestBox = document.getElementById("harvestScheduleFields");
+      if (harvestBox) {
+        harvestBox.style.display = kind === "event" ? "block" : "none";
+      }
+      if (kind === "event") {
+        applyProgramTypePreset();
+      } else if (kind === "directory") {
+        catInput.placeholder = "e.g., Celestial Church, Police Station, or Healthcare Facility";
+        hlInput.placeholder = "e.g., Open / Emergency & Community Contact";
+      }
+    }
+
+    function openWhatsAppApply(kind, title, org, location, whatsapp) {
+      selectedOpportunity = { kind, title, org, location, whatsapp };
+      document.getElementById("applyTitle").textContent = "Message " + org;
+      document.getElementById("applySubtitle").textContent = `${title} (${location}) • WhatsApp (+${whatsapp})`;
+      openModal("applyModal");
+    }
+
+    function submitDirectCompanyWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("applicantName").value.trim();
+      const phone = document.getElementById("applicantPhone").value.trim();
+      const loc = document.getElementById("applicantLocation").value.trim();
+      const notes = document.getElementById("applicantNotes").value.trim();
+      const typeLabel = selectedOpportunity.kind === "scholarship" ? "Scholarship Opportunity" : "Job Opening";
+
+      const message =
+        `Hello ${selectedOpportunity.org} Hiring Team,\n\n` +
+        `I am applying for the *${typeLabel}* advertised via CCC Luli Parish Empowerment Room:\n` +
+        `• *Position/Program:* ${selectedOpportunity.title}\n` +
+        `• *Location:* ${selectedOpportunity.location}\n\n` +
+        `*My Details:*\n` +
+        `• *Full Name:* ${name}\n` +
+        `• *Phone / WhatsApp:* ${phone}\n` +
+        `• *Current Location:* ${loc}\n` +
+        `• *Qualifications & Experience:* ${notes}\n\n` +
+        `I am available for further discussion or to share my CV. Thank you.`;
+
+      const waUrl = `https://wa.me/${selectedOpportunity.whatsapp}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      e.target.reset();
+      closeModal("applyModal");
+    }
+
+    function addNewItem(e) {
+      e.preventDefault();
+      const kind = document.getElementById("newKind").value;
+      const rawWa = document.getElementById("newWhatsapp").value.trim();
+      const infoContact = (document.getElementById("newInfoContact")?.value || "").trim();
+      const eventDate = (document.getElementById("newEventDate")?.value || "").trim();
+      const eventTime = (document.getElementById("newEventTime")?.value || "").trim();
+      const programType = (document.getElementById("newProgramType")?.value || "").trim();
+      const title = document.getElementById("newTitle").value.trim();
+      const org = document.getElementById("newOrg").value.trim();
+      const location = document.getElementById("newLocation").value.trim();
+      const categoryInput = document.getElementById("newCategory").value.trim();
+      const category = (kind === "event" && programType && categoryInput === "Harvest Thanksgiving" && programType !== "Harvest Thanksgiving")
+        ? programType
+        : categoryInput;
+      const highlightRaw = document.getElementById("newHighlight").value.trim();
+      const urlRaw = document.getElementById("newUrl").value.trim();
+      const desc = document.getElementById("newDesc").value.trim();
+
+      const combinedPhone = infoContact || rawWa;
+      const scheduleLabel = [eventDate, eventTime].filter(Boolean).join(" at ");
+      const finalHighlight = (kind === "event" && scheduleLabel)
+        ? `${scheduleLabel} • ${highlightRaw}`
+        : highlightRaw;
+      const finalUrl = urlRaw || (kind === "event" ? mapsSearchUrl(`${org} ${location}`) : "");
+
+      const flyerUrlInput = (document.getElementById("newFlyerUrl")?.value || "").trim();
+      const finalFlyer = kind === "event" ? (currentFlyerData || flyerUrlInput || "") : "";
+
+      const newItem = {
+        id: Date.now(),
+        kind,
+        title,
+        org,
+        whatsapp: normalizePhone(rawWa || infoContact),
+        phone: combinedPhone,
+        eventDate,
+        eventTime,
+        location,
+        category,
+        meta: kind === "event" ? ((finalFlyer ? "Flyer Attached • " : "") + (scheduleLabel || "Phone Alert Sent")) : (kind === "directory" ? "Google Maps Ready" : "Direct Listing"),
+        highlight: finalHighlight,
+        url: finalUrl,
+        flyer: finalFlyer,
+        desc
+      };
+
+      items.unshift(newItem);
+      saveItems();
+      switchMode(kind);
+      e.target.reset();
+      clearFlyerSelection();
+      closeModal("postModal");
+
+      if (kind === "event") {
+        const contactNote = combinedPhone ? ` | Info: ${combinedPhone}` : "";
+        triggerPhoneNotification(
+          `Harvest / Program Alert: ${title}`,
+          `${finalHighlight} • Address: ${location} (${org})${contactNote}`
+        );
+      } else {
+        showInAppToast("Listing Published", `${title} added to ${modeName(kind)}.`);
+      }
+    }
+
+    function modeName(kind) {
+      if (kind === "jobs") return "Delta Jobs";
+      if (kind === "scholarships") return "Global Scholarships";
+      if (kind === "events") return "Programs & Harvests";
+      if (kind === "hymns") return "Hymns (EN / YO)";
+      if (kind === "lessons") return "Bible Lesson & Reminders";
+      if (kind === "liturgy") return "Order of Service";
+      if (kind === "constitution") return "Constitution";
+      return "Celestial, Police & Health Directory";
+    }
+
+    function resetFilters() {
+      document.getElementById("keywordInput").value = "";
+      document.getElementById("locationSelect").value = "ALL";
+      document.getElementById("categorySelect").value = "ALL";
+      renderItems();
+    }
+
+    function searchExternalJobs(platform) {
+      const keyword = document.getElementById("keywordInput").value.trim();
+      const loc = document.getElementById("locationSelect").value;
+      const locationQuery = loc === "ALL" ? "Delta State" : loc;
+      const combinedQuery = encodeURIComponent(keyword ? `${keyword} ${locationQuery}` : locationQuery);
+
+      let url = "";
+      if (platform === "indeed") {
+        url = `https://ng.indeed.com/jobs?q=${encodeURIComponent(keyword)}&l=${encodeURIComponent(locationQuery + ", Delta")}`;
+      } else if (platform === "jobberman") {
+        url = `https://www.jobberman.com/jobs?q=${combinedQuery}`;
+      } else if (platform === "myjobmag") {
+        url = `https://www.myjobmag.com/search/jobs?q=${combinedQuery}`;
+      } else if (platform === "jooble") {
+        url = `https://ng.jooble.org/SearchResult?rgns=${encodeURIComponent(locationQuery)}&ukw=${encodeURIComponent(keyword)}`;
+      } else if (platform === "careerjet") {
+        url = `https://www.careerjet.com.ng/search/jobs?s=${encodeURIComponent(keyword)}&l=${encodeURIComponent(locationQuery)}`;
+      } else if (platform === "linkedin") {
+        url = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(keyword)}&location=${encodeURIComponent(locationQuery + ", Nigeria")}`;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    /* Mr. Luli AI Assistant Logic */
+    function toggleMrLuli(forceState) {
+      const panel = document.getElementById("mrLuliPanel");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !panel.classList.contains("open");
+      panel.classList.toggle("open", shouldOpen);
+      if (shouldOpen) {
+        document.getElementById("mrLuliInput").focus();
+      }
+    }
+
+    function appendMrLuliMessage(text, sender) {
+      const container = document.getElementById("mrLuliMessages");
+      const div = document.createElement("div");
+      div.className = `ai-msg ${sender}`;
+      div.textContent = text;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function generateMrLuliReply(prompt) {
+      const q = prompt.toLowerCase();
+
+      if (q.includes("harvest") || q.includes("program") || q.includes("notify") || q.includes("alert")) {
+        switchMode("events");
+        return "I switched to Programs & Harvests! Tap '🔔 Enable Phone Alerts' in the header or '🔔 Notify Phone' on any harvest/program card to trigger phone notifications.";
+      }
+
+      if (q.includes("celestial") || q.includes("church") || q.includes("police") || q.includes("hospital") || q.includes("health") || q.includes("map")) {
+        switchMode("directory");
+        return "I opened the Celestial Churches, Police Stations & Healthcare Facilities directory with Google Maps links, directions, and phone numbers.";
+      }
+
+      if (q.includes("app store") || q.includes("play store") || q.includes("install") || q.includes("download")) {
+        openModal("storeModal");
+        return "I opened the App Store & Play Store guide! You can install this app to your phone Home Screen and export manifest.json or capacitor.config.json.";
+      }
+
+      if (q.includes("whatsapp") || q.includes("desk") || q.includes("contact") || q.includes("number") || q.includes("sapele")) {
+        return `You can reach the live parish desk saved as "${PARISH_DESK_CONTACT.name}" on WhatsApp at ${PARISH_DESK_CONTACT.phoneDisplay} (https://wa.me/${PARISH_DESK_CONTACT.whatsappNumber}).`;
+      }
+
+      if (q.includes("scholarship") || q.includes("study") || q.includes("masters") || q.includes("phd") || q.includes("abroad")) {
+        switchMode("scholarships");
+        return "I switched to Global Scholarships Worldwide (Chevening, Commonwealth, Erasmus Mundus, DAAD, IsDB, and Mastercard Foundation Scholars).";
+      }
+
+      if (q.includes("job") || q.includes("warri") || q.includes("asaba") || q.includes("ughelli") || q.includes("work")) {
+        switchMode("jobs");
+        return "I switched to Delta Jobs covering Sapele, Warri, Asaba, and Ughelli. Enter a role or skill in the search bar or use the live job board buttons.";
+      }
+
+      return `I'm Mr. Luli! Ask me about Delta jobs, global scholarships, church harvests & notifications, Celestial churches, police stations & hospitals on Google Maps, or "${PARISH_DESK_CONTACT.name}" (${PARISH_DESK_CONTACT.phoneDisplay}).`;
+    }
+
+    function askMrLuli(text) {
+      toggleMrLuli(true);
+      appendMrLuliMessage(text, "user");
+      setTimeout(() => {
+        appendMrLuliMessage(generateMrLuliReply(text), "bot");
+      }, 200);
+    }
+
+    function handleMrLuliSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("mrLuliInput");
+      const text = input.value.trim();
+      if (!text) return;
+      appendMrLuliMessage(text, "user");
+      input.value = "";
+      setTimeout(() => {
+        appendMrLuliMessage(generateMrLuliReply(text), "bot");
+      }, 200);
+    }
+
+    populateFilters();
+    renderItems();
+  </script>
+  <!-- Full Flyer Viewer Modal -->
+  <div class="modal-backdrop" id="flyerModal">
+    <div class="modal" style="max-width: 640px; text-align: center;">
+      <h3 id="flyerModalTitle">Event / Harvest Flyer</h3>
+      <p class="sub" id="flyerModalMeta">Parish Announcement Flyer</p>
+      <div style="background:#0f172a; padding:0.75rem; border-radius:10px; margin-bottom:1rem;">
+        <img id="flyerModalImg" src="" alt="Full Flyer" style="max-width:100%; max-height:70vh; border-radius:6px; object-fit:contain;" />
+      </div>
+      <div class="modal-actions" style="justify-content: center;">
+        <a id="flyerDownloadLink" class="btn btn-accent btn-sm" href="" download="parish-flyer.png">Download Flyer</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('flyerModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
