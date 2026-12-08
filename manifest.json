@@ -1,0 +1,16 @@
+{
+  "name": "CCC Luli Parish Empowerment Room",
+  "short_name": "CCC Luli Room",
+  "description": "Celestial Hymns (English & Yoruba), Bible Lessons & Daily Reference Reminders, Order of Service, Constitution, Church Program & Harvest Flyers with Phone Alerts, Maps Directory, Delta Jobs, Global Scholarships, Mr. Luli AI, and ccc luli parish desk sapele WhatsApp.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#092846",
+  "theme_color": "#092846",
+  "orientation": "portrait-primary",
+  "categories": [
+    "business",
+    "education",
+    "lifestyle",
+    "productivity"
+  ]
+}
