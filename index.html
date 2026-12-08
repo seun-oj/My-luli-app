@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#092846">
+  <meta name="description" content="CCC Luli Parish Empowerment Room — Delta jobs, global scholarships, church programs, local directory and parish support.">
+  <title>CCC Luli Parish Empowerment Room</title>
+  <style>
+    :root{--navy:#092846;--blue:#0f3d68;--gold:#d4a017;--bg:#f4f7fa;--ink:#1e293b;--muted:#64748b;--border:#e2e8f0;--green:#16a34a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:5rem}header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;text-align:center;padding:2.5rem 1rem 3.5rem;border-bottom:4px solid var(--gold)}header h1{margin:.5rem 0;font-size:clamp(1.6rem,4vw,2.4rem)}header p{max-width:780px;margin:.5rem auto 1.2rem;color:#dbeafe}.badge{color:#fde68a;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.actions,.tabs,.links,.card-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}.btn,button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:.6rem .9rem;font-weight:650;text-decoration:none}.gold{background:var(--gold);color:#111827}.outline{background:transparent;color:inherit;border:1px solid currentColor}.green{background:var(--green);color:white}.primary{background:var(--blue);color:white}.container{max-width:1120px;margin:auto;padding:0 1rem}.tabs{justify-content:flex-start;margin-top:-2rem;position:relative}.tabs button{background:#e2e8f0;color:var(--ink)}.tabs button.active{background:white;color:var(--navy)}.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:1rem;margin:1rem 0;box-shadow:0 5px 18px #0f172a0b}.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.6rem}.filters input,.filters select{min-width:0;width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;font:inherit}.links{justify-content:flex-start}.links a,.links button{background:#f8fafc;color:var(--blue);border:1px solid #bfdbfe;font-size:.85rem}.heading{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0 .8rem}.heading h2{font-size:1.2rem;color:var(--navy);margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:1rem;margin-bottom:2rem}.card{background:white;border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px #0f172a0a}.tag{display:inline-block;background:#e0f2fe;color:#0369a1;border-radius:6px;padding:.2rem .55rem;font-size:.75rem;font-weight:700}.card h3{margin:.6rem 0 .15rem;font-size:1.05rem}.org{color:var(--blue);font-weight:650}.muted{color:var(--muted);font-size:.87rem}.card p{font-size:.9rem}.card-actions{justify-content:flex-start;border-top:1px solid var(--border);padding-top:.75rem}.card-actions .btn{font-size:.8rem;padding:.45rem .65rem}footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:1.4rem}.fab{position:fixed;bottom:1rem;right:1rem;border-radius:999px;background:var(--green);color:white;box-shadow:0 6px 20px #0003}.toast{position:fixed;top:1rem;right:1rem;background:var(--navy);color:white;padding:.8rem 1rem;border-left:4px solid var(--gold);border-radius:8px;display:none;z-index:5}.toast.show{display:block}@media(max-width:700px){.filters{grid-template-columns:1fr}.actions .outline{font-size:.82rem}}
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <header>
+    <div class="badge">Celestial Church of Christ • Empowerment, Directory & Harvest Hub</div>
+    <h1>CCC Luli Parish Empowerment Room</h1>
+    <p>Delta State jobs, global scholarships, church programs and harvests, nearby churches, police stations and hospitals, plus direct WhatsApp parish support.</p>
+    <div class="actions">
+      <button class="gold" onclick="postItem()">+ Post Listing / Announcement</button>
+      <button class="outline" onclick="enableAlerts()">🔔 Enable Phone Alerts</button>
+      <a class="btn green" target="_blank" rel="noopener noreferrer" href="https://wa.me/2348037221150?text=Hello%20ccc%20luli%20parish%20desk%20sapele">WhatsApp Parish Desk</a>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="tabs" aria-label="Content categories">
+      <button class="active" data-mode="jobs">Delta Jobs</button><button data-mode="scholarships">Scholarships</button><button data-mode="events">Programs & Harvests</button><button data-mode="directory">Local Directory</button>
+    </nav>
+    <section class="panel filters" aria-label="Search filters">
+      <input id="query" type="search" placeholder="Search jobs, programs, hospitals or locations">
+      <select id="location"><option value="">All locations</option><option>Sapele</option><option>Warri</option><option>Asaba</option><option>Delta</option><option>Global</option></select>
+      <select id="category"><option value="">All categories</option></select>
+      <button class="primary" id="search">Search</button>
+    </section>
+    <section class="panel"><strong id="linksTitle">Helpful links</strong><div class="links" id="links"></div></section>
+    <div class="heading"><h2 id="title">Delta Jobs</h2><button id="reset">Reset filters</button></div>
+    <section class="grid" id="results" aria-live="polite"></section>
+  </main>
+  <footer><strong>CCC Luli Parish Empowerment Room</strong> • Live Desk: ccc luli parish desk sapele • +234 803 722 1150</footer>
+  <a class="fab btn" aria-label="Contact parish desk on WhatsApp" target="_blank" rel="noopener noreferrer" href="https://wa.me/2348037221150">💬 WhatsApp</a>
+<script>
+  const desk='2348037221150';
+  const data={
+    jobs:[
+      {title:'Delta State Live Vacancies (Warri, Effurun & Sapele)',org:'Indeed Nigeria',location:'Warri, Delta State',category:'Jobs',meta:'Live listings',desc:'Browse current job openings across Warri, Effurun and Sapele.',url:'https://ng.indeed.com/l-warri-jobs.html'},
+      {title:'Sapele & Oghara Active Job Listings',org:'Jooble Nigeria',location:'Sapele, Delta State',category:'Jobs',meta:'Job board',desc:'Search openings in Sapele and surrounding Delta communities.',url:'https://ng.jooble.org/jobs/Sapele%2C-Delta'},
+      {title:'Asaba & Warri Job Openings',org:'Jobberman Nigeria',location:'Asaba, Delta State',category:'Jobs',meta:'Search roles',desc:'Browse roles and vacancies across Delta State.',url:'https://www.jobberman.com/jobs?q=Delta%20State'}
+    ],
+    scholarships:[
+      {title:'Erasmus Mundus Joint Masters',org:'European Union',location:'Europe',category:'Masters',meta:'Official programme catalogue',desc:'Explore joint master’s programmes and scholarship opportunities across Europe.',url:'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en'},
+      {title:'Chevening Scholarships',org:'UK Foreign, Commonwealth & Development Office',location:'United Kingdom',category:'Masters',meta:'Official portal',desc:'Information about UK government scholarships for eligible applicants.',url:'https://www.chevening.org/scholarships/'},
+      {title:'DAAD Scholarship Database',org:'DAAD Germany',location:'Germany',category:'Study & research',meta:'Official database',desc:'Search funding opportunities for study and research in Germany.',url:'https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/'}
+    ],
+    events:[
+      {title:'Parish Annual Harvest & Thanksgiving Service',org:'CCC Luli Parish Sapele',location:'No. 18 Ogaga Omuvwie Cres, Sapele, Delta State',category:'Harvest Thanksgiving',meta:'Parish announcement',desc:'Contact the parish desk for event date, schedule and further information.',url:'https://www.google.com/maps/search/?api=1&query=Celestial%20Church%20of%20Christ%20Sapele%20Delta'},
+      {title:'Midweek Prayer, Prophecy & Choir Vigil',org:'CCC Luli Parish Empowerment Room',location:'Sapele, Delta State',category:'Church Program',meta:'Weekly program',desc:'Parish prayer, Bible study and community announcements.',url:'https://www.google.com/maps/search/?api=1&query=Celestial%20Church%20of%20Christ%20Sapele%20Delta'}
+    ],
+    directory:[
+      {title:'Celestial Church of Christ Parish',org:'Celestial Church of Christ',location:'Sapele, Delta State',category:'Celestial Church',meta:'Google Maps',desc:'Find nearby Celestial Church locations in Sapele.',url:'https://www.google.com/maps/search/?api=1&query=Celestial%20Church%20of%20Christ%20Sapele%20Delta'},
+      {title:'Sapele Police Stations',org:'Nigeria Police Force',location:'Sapele, Delta State',category:'Police Station',meta:'Google Maps',desc:'Search nearby police stations and directions.',url:'https://www.google.com/maps/search/?api=1&query=Police%20Station%20Sapele%20Delta%20State'},
+      {title:'Hospitals and Clinics in Sapele',org:'Healthcare directory',location:'Sapele, Delta State',category:'Healthcare Facility',meta:'Google Maps',desc:'Search nearby healthcare facilities and directions.',url:'https://www.google.com/maps/search/?api=1&query=Hospitals%20and%20Clinics%20Sapele%20Delta%20State'}
+    ]
+  };
+  const external={jobs:[['Indeed Nigeria','https://ng.indeed.com/l-warri-jobs.html'],['Jobberman','https://www.jobberman.com/jobs?q=Delta%20State'],['MyJobMag','https://www.myjobmag.com/jobs-by-location/delta']],scholarships:[['Chevening','https://www.chevening.org/scholarships/'],['Erasmus Mundus','https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en']],events:[['Contact parish desk','https://wa.me/2348037221150']],directory:[['Churches on Maps','https://www.google.com/maps/search/?api=1&query=Celestial%20Church%20of%20Christ%20Sapele'],['Police on Maps','https://www.google.com/maps/search/?api=1&query=Police%20Station%20Sapele'],['Hospitals on Maps','https://www.google.com/maps/search/?api=1&query=Hospitals%20Sapele']]};
+  let mode='jobs';
+  const $=id=>document.getElementById(id);
+  function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),4500)}
+  function render(){
+    const q=$('query').value.trim().toLowerCase(),loc=$('location').value.toLowerCase(),cat=$('category').value.toLowerCase();
+    const list=data[mode].filter(x=>(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&(!loc||x.location.toLowerCase().includes(loc))&&(!cat||x.category.toLowerCase().includes(cat)));
+    $('title').textContent=`${{jobs:'Delta Jobs',scholarships:'Global Scholarships',events:'Programs & Harvests',directory:'Local Directory'}[mode]} (${list.length})`;
+    $('results').innerHTML=list.length?list.map(x=>`<article class="card"><div><span class="tag">${safe(x.category)}</span><h3>${safe(x.title)}</h3><div class="org">${safe(x.org)}</div><div class="muted">📍 ${safe(x.location)} · ${safe(x.meta)}</div><p>${safe(x.desc)}</p></div><div class="card-actions"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="${safe(x.url)}">${mode==='directory'?'🗺️ Google Maps':'Visit link'}</a>${mode==='events'?`<button class="gold" onclick="notify('${safe(x.title)}','${safe(x.location)}')">🔔 Remind me</button>`:''}</div></article>`).join(''):'<div class="panel">No matching items. Try another search or reset the filters.</div>';
+    $('links').innerHTML=external[mode].map(([label,url])=>`<a class="btn" target="_blank" rel="noopener noreferrer" href="${safe(url)}">${safe(label)}</a>`).join('');
+    $('category').innerHTML='<option value="">All categories</option>'+[...new Set(data[mode].map(x=>x.category))].map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');
+  }
+  function switchMode(next){mode=next;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('query').value='';$('location').value='';render()}
+  function notify(title,location){const message=`${title} — ${location}. Contact ccc luli parish desk sapele (+234 803 722 1150).`;toast(message);if('Notification'in window&&Notification.permission==='granted')new Notification('CCC Luli Parish Alert',{body:message})}
+  async function enableAlerts(){if(!('Notification'in window)){toast('In-app alerts are active on this device.');return}try{const permission=await Notification.requestPermission();toast(permission==='granted'?'Phone alerts enabled.':'Browser notifications were not enabled.')}catch{toast('Unable to request notification permission.')}}
+  function postItem(){const title=prompt('Listing or announcement title:');if(!title)return;const org=prompt('Parish / organization:')||'CCC Luli Parish';const location=prompt('Location:')||'Sapele, Delta State';const desc=prompt('Details:')||'';const category=mode==='events'?'Church Program':mode==='directory'?'Community listing':mode==='scholarships'?'Scholarship':'Job';data[mode].unshift({title,org,location,category,meta:'Community post',desc,url:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`});render();toast('Listing added on this device.');if(mode==='events')notify(title,location)}
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchMode(b.dataset.mode)));
+  $('query').addEventListener('input',render);$('location').addEventListener('change',render);$('category').addEventListener('change',render);$('search').addEventListener('click',render);
+  $('reset').addEventListener('click',()=>{$('query').value='';$('location').value='';$('category').value='';render()});
+  render();
+</script>
+</body>
+</html>
